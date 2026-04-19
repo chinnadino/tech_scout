@@ -1,10 +1,9 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'DeviceDigest - Expert Tech Comparisons',
+  title: 'SpecSentinel - Expert Tech Comparisons',
   description: 'Detailed specifications and side-by-side comparisons for mobiles and laptops.',
 };
 

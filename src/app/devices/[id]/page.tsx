@@ -1,23 +1,18 @@
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import { useState } from 'react';
 import Image from 'next/image';
 import { MOCK_DEVICES } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ChevronLeft, Star, ExternalLink, Share2, ShieldCheck, Truck, Sparkles, Loader2 } from 'lucide-react';
+import { ChevronLeft, Star, ExternalLink, Share2, ShieldCheck, Truck } from 'lucide-react';
 import Link from 'next/link';
-import { generateProductImage } from '@/ai/flows/generate-product-image';
-import { useToast } from '@/hooks/use-toast';
 
 export default function DeviceDetailPage() {
   const { id } = useParams();
   const router = useRouter();
-  const { toast } = useToast();
   const device = MOCK_DEVICES.find(d => d.id === id);
-  const [aiImage, setAiImage] = useState<string | null>(null);
-  const [generating, setGenerating] = useState(false);
 
   if (!device) {
     return (
@@ -29,30 +24,6 @@ export default function DeviceDetailPage() {
       </div>
     );
   }
-
-  const handleGenerateAiImage = async () => {
-    setGenerating(true);
-    try {
-      const result = await generateProductImage({
-        deviceName: device.name,
-        category: device.category
-      });
-      setAiImage(result.imageUrl);
-      toast({
-        title: "Success",
-        description: "AI visualization generated successfully.",
-      });
-    } catch (err: any) {
-      console.error(err);
-      toast({
-        variant: "destructive",
-        title: "AI Generation Error",
-        description: err.message || "The AI image model is currently unavailable on your project's plan.",
-      });
-    } finally {
-      setGenerating(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -75,29 +46,12 @@ export default function DeviceDetailPage() {
           <div className="space-y-4">
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-white border ring-1 ring-border shadow-sm group">
               <Image 
-                src={aiImage || device.imageUrl} 
+                src={device.imageUrl} 
                 alt={device.name} 
                 fill 
                 className="object-contain p-8"
                 data-ai-hint={device.imageHint}
               />
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                 <Button 
-                  onClick={handleGenerateAiImage} 
-                  disabled={generating}
-                  className="bg-white/20 backdrop-blur-md hover:bg-white/30 border-white/40 text-white"
-                >
-                  {generating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Sparkles className="w-4 h-4 mr-2" />}
-                  Generate AI View
-                </Button>
-              </div>
-              {aiImage && (
-                <div className="absolute top-4 right-4">
-                  <Badge className="bg-accent text-accent-foreground flex items-center gap-1">
-                    <Sparkles className="w-3 h-3" /> AI Generated
-                  </Badge>
-                </div>
-              )}
             </div>
             <div className="grid grid-cols-4 gap-4">
               {[...Array(4)].map((_, i) => (

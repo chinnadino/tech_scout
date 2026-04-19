@@ -20,7 +20,8 @@ import {
   Box,
   Globe,
   ShoppingCart,
-  ArrowRight
+  ArrowRight,
+  Info
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -44,17 +45,17 @@ export default function DeviceDetailPage() {
     {
       title: 'Visual Architecture',
       icon: Layout,
-      keys: ['Display', 'Display Type', 'Display Size', 'Resolution', 'Refresh Rate', 'Brightness', 'Protection', 'PPI']
+      keys: ['Display', 'Display Type', 'Display Size', 'Resolution', 'Refresh Rate', 'Brightness', 'Protection', 'PPI', 'Main Display', 'Cover Display', 'Dual Display', 'External Display']
     },
     {
       title: 'Computation Engine',
       icon: Cpu,
-      keys: ['Processor', 'Chipset', 'CPU', 'GPU', 'RAM', 'Memory', 'Storage', 'Neural Engine', 'NPU']
+      keys: ['Processor', 'Chipset', 'CPU', 'GPU', 'RAM', 'Memory', 'Storage', 'Neural Engine', 'NPU', 'AI Engine', 'AI NPU']
     },
     {
       title: 'Optics System',
       icon: Camera,
-      keys: ['Main Camera', 'Selfie Camera', 'Sensor', 'Video Recording', 'Lenses']
+      keys: ['Main Camera', 'Selfie Camera', 'Camera', 'Optics', 'Sensor', 'Video Recording', 'Lenses']
     },
     {
       title: 'Power & Energy',
@@ -64,12 +65,12 @@ export default function DeviceDetailPage() {
     {
       title: 'Physical Matrix',
       icon: Box,
-      keys: ['Build', 'Build Material', 'Dimensions', 'Weight', 'Water Resistance', 'IP Rating']
+      keys: ['Build', 'Build Material', 'Dimensions', 'Weight', 'Water Resistance', 'IP Rating', 'Thickness', 'Form Factor']
     },
     {
       title: 'Connectivity & OS',
       icon: Globe,
-      keys: ['OS', 'Connectivity', 'Wireless', 'NFC', 'Ports', 'SIM Slot']
+      keys: ['OS', 'Connectivity', 'Wireless', 'NFC', 'Ports', 'SIM Slot', 'Security', 'Features', 'Glyph Interface']
     }
   ];
 
@@ -80,7 +81,7 @@ export default function DeviceDetailPage() {
 
   return (
     <div className="min-h-screen bg-background pb-32">
-      <nav className="bg-card/80 backdrop-blur-md border-b-2 py-4 px-8 sticky top-0 z-50">
+      <nav className="bg-card/80 backdrop-blur-md border-b-4 border-primary/10 py-4 px-8 sticky top-0 z-50">
         <div className="max-w-[1400px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Button 
@@ -93,17 +94,17 @@ export default function DeviceDetailPage() {
             </Button>
             <div className="hidden sm:block h-8 w-px bg-border" />
             <div className="flex flex-col">
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary leading-none">Catalog Entry</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary leading-none">Catalog Registry</span>
               <h1 className="text-xl font-black tracking-tighter uppercase">{device.name}</h1>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <Button size="sm" variant="ghost" className="rounded-full font-black text-[10px] uppercase tracking-widest px-6 h-10 border-2">
-              <Share2 className="w-3.5 h-3.5 mr-2" /> Share Spec
+              <Share2 className="w-3.5 h-3.5 mr-2" /> Export PDF
             </Button>
             <Button asChild className="rounded-full font-black text-[10px] uppercase tracking-widest px-8 h-10 shadow-lg shadow-primary/20">
               <a href={device.productUrl} target="_blank" rel="noopener noreferrer">
-                Official Site <ExternalLink className="w-3.5 h-3.5 ml-2" />
+                Technical Portal <ExternalLink className="w-3.5 h-3.5 ml-2" />
               </a>
             </Button>
           </div>
@@ -120,21 +121,21 @@ export default function DeviceDetailPage() {
                 </Badge>
                 <div className="flex items-center text-[10px] font-black text-yellow-700 bg-yellow-100 border border-yellow-200 px-4 py-1.5 rounded-lg uppercase tracking-widest">
                   <Star className="w-3.5 h-3.5 fill-yellow-700 mr-2" />
-                  Technical Score {device.rating}
+                  Engineering Score {device.rating}
                 </div>
                 <div className="bg-muted/50 border-2 px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest">
                   Registry: {device.id}
                 </div>
               </div>
               <div className="space-y-2">
-                <p className="text-sm font-black text-primary uppercase tracking-[0.4em]">{device.brand}</p>
+                <p className="text-sm font-black text-primary uppercase tracking-[0.4em]">{device.brand} Industrial Design</p>
                 <h2 className="text-8xl font-black tracking-tighter leading-[0.8] uppercase">{device.name}</h2>
               </div>
               <div className="flex items-baseline gap-6 border-l-8 border-primary pl-8 py-2">
                 <span className="text-6xl font-black tracking-tighter">₹{device.price.toLocaleString('en-IN')}</span>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground leading-none">Market MRP</span>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-primary">Indian Rupee (INR)</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground leading-none">MSRP Registry</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-primary">Indian Rupee</span>
                 </div>
               </div>
             </div>
@@ -213,8 +214,8 @@ export default function DeviceDetailPage() {
                     <ShieldCheck className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Integrity</p>
-                    <p className="font-black text-sm uppercase">Verified OEM Data</p>
+                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Data Integrity</p>
+                    <p className="font-black text-sm uppercase">Verified OEM Specs</p>
                   </div>
                 </div>
               </div>

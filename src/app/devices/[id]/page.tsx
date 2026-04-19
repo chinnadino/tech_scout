@@ -21,7 +21,9 @@ import {
   Globe,
   ShoppingCart,
   ArrowRight,
-  Info
+  HardDrive,
+  CpuIcon,
+  Monitor
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -45,32 +47,37 @@ export default function DeviceDetailPage() {
     {
       title: 'Visual Architecture',
       icon: Layout,
-      keys: ['Display', 'Display Type', 'Display Size', 'Resolution', 'Refresh Rate', 'Brightness', 'Protection', 'PPI', 'Main Display', 'Cover Display', 'Dual Display', 'External Display']
+      keys: ['Display', 'Display Type', 'Display Size', 'Resolution', 'Refresh Rate', 'Brightness', 'Contrast Ratio', 'Color Gamut', 'Response Time', 'G-SYNC', 'FreeSync', 'HDR', 'PPI', 'Protection', 'Main Display', 'Cover Display', 'Dual Display', 'External Display']
     },
     {
       title: 'Computation Engine',
       icon: Cpu,
-      keys: ['Processor', 'Chipset', 'CPU', 'GPU', 'RAM', 'Memory', 'Storage', 'Neural Engine', 'NPU', 'AI Engine', 'AI NPU']
+      keys: ['Processor', 'Architecture', 'Chipset', 'CPU', 'CPU Cores', 'L3 Cache', 'Max Turbo', 'GPU', 'Graphics', 'TGP', 'VRAM', 'RAM', 'Memory', 'Memory Bandwidth', 'Storage', 'Neural Engine', 'NPU', 'AI Engine', 'AI NPU']
     },
     {
       title: 'Optics System',
       icon: Camera,
-      keys: ['Main Camera', 'Selfie Camera', 'Camera', 'Optics', 'Sensor', 'Video Recording', 'Lenses']
+      keys: ['Main Camera', 'Selfie Camera', 'Camera', 'Optics', 'Sensor', 'Video Recording', 'Lenses', 'Microphones']
     },
     {
       title: 'Power & Energy',
       icon: Battery,
-      keys: ['Battery', 'Charging', 'Charging Speed', 'Adapter']
+      keys: ['Battery', 'Battery Wh', 'Battery Life', 'Charging', 'Charging Speed', 'Adapter', 'Power Adapter']
     },
     {
       title: 'Physical Matrix',
       icon: Box,
-      keys: ['Build', 'Build Material', 'Dimensions', 'Weight', 'Water Resistance', 'IP Rating', 'Thickness', 'Form Factor']
+      keys: ['Build', 'Build Material', 'Dimensions', 'Weight', 'Water Resistance', 'IP Rating', 'Thickness', 'Form Factor', 'Thermal System', 'Cooling']
+    },
+    {
+      title: 'Engineering & Peripherals',
+      icon: CpuIcon,
+      keys: ['Keyboard', 'Trackpad', 'Webcam', 'Audio', 'Security', 'Security Features', 'S-Pen Support', 'Glyph Interface', 'Features']
     },
     {
       title: 'Connectivity & OS',
       icon: Globe,
-      keys: ['OS', 'Connectivity', 'Wireless', 'NFC', 'Ports', 'SIM Slot', 'Security', 'Features', 'Glyph Interface']
+      keys: ['OS', 'Connectivity', 'Wireless', 'NFC', 'Ports', 'SIM Slot', 'Thunderbolt', 'Expansion Slots']
     }
   ];
 
@@ -129,7 +136,7 @@ export default function DeviceDetailPage() {
               </div>
               <div className="space-y-2">
                 <p className="text-sm font-black text-primary uppercase tracking-[0.4em]">{device.brand} Industrial Design</p>
-                <h2 className="text-8xl font-black tracking-tighter leading-[0.8] uppercase">{device.name}</h2>
+                <h2 className="text-7xl font-black tracking-tighter leading-[0.8] uppercase">{device.name}</h2>
               </div>
               <div className="flex items-baseline gap-6 border-l-8 border-primary pl-8 py-2">
                 <span className="text-6xl font-black tracking-tighter">₹{device.price.toLocaleString('en-IN')}</span>

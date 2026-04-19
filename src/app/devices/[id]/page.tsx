@@ -2,7 +2,6 @@
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import Image from 'next/image';
 import { MOCK_DEVICES } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -12,7 +11,11 @@ import {
   ExternalLink, 
   Share2, 
   ShieldCheck, 
-  Truck
+  Truck,
+  Cpu,
+  Zap,
+  Layout,
+  HardDrive
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -34,112 +37,130 @@ export default function DeviceDetailPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="bg-card border-b py-4 px-6 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => router.back()}>
-            <ChevronLeft className="w-5 h-5" />
-          </Button>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{device.brand}</span>
-            <span className="text-muted-foreground">/</span>
-            <h1 className="text-sm font-bold truncate max-w-[200px]">{device.name}</h1>
+      <nav className="bg-card border-b py-4 px-6 sticky top-0 z-40 shadow-sm">
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full">
+              <ChevronLeft className="w-6 h-6" />
+            </Button>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground leading-none">{device.brand}</span>
+              <h1 className="text-lg font-black tracking-tight">{device.name}</h1>
+            </div>
           </div>
+          <Button size="sm" variant="outline" className="hidden sm:flex rounded-full">
+            <Share2 className="w-4 h-4 mr-2" /> Share Specs
+          </Button>
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto px-6 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-          {/* Image Gallery */}
-          <div className="space-y-4">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-white border ring-1 ring-border shadow-sm group">
-              <Image 
-                src={device.imageUrl} 
-                alt={device.name} 
-                fill 
-                className="object-contain p-8"
-                data-ai-hint={device.imageHint}
-              />
-            </div>
-            <div className="grid grid-cols-4 gap-4">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className={`relative aspect-square rounded-lg border overflow-hidden cursor-pointer hover:border-primary transition-colors ${i === 0 ? 'border-primary' : ''}`}>
-                   <Image 
-                    src={device.imageUrl} 
-                    alt={`${device.name} angle ${i}`} 
-                    fill 
-                    className="object-contain p-2 opacity-70"
-                    data-ai-hint={device.imageHint}
-                  />
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+          
+          {/* Main Info Header */}
+          <div className="lg:col-span-2 space-y-8">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <Badge className="bg-primary px-3 py-1 text-xs uppercase font-bold tracking-widest">{device.category}</Badge>
+                <div className="flex items-center text-sm font-bold text-yellow-600 bg-yellow-50 px-3 py-1 rounded-full border border-yellow-200">
+                  <Star className="w-4 h-4 fill-yellow-600 mr-1.5" />
+                  {device.rating} Score
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Product Info */}
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2 mb-4">
-              <Badge variant="secondary" className="px-3 py-1">{device.category}</Badge>
-              <div className="flex items-center text-sm font-bold text-yellow-600 bg-yellow-50 px-2 py-1 rounded">
-                <Star className="w-4 h-4 fill-yellow-600 mr-1" />
-                {device.rating} / 5.0
+              </div>
+              <h2 className="text-5xl font-black font-headline tracking-tighter leading-none">{device.name}</h2>
+              <div className="flex items-baseline gap-2">
+                <span className="text-4xl font-black text-primary">₹{device.price.toLocaleString('en-IN')}</span>
+                <span className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Market Price</span>
               </div>
             </div>
 
-            <h2 className="text-4xl font-headline font-bold mb-2">{device.name}</h2>
-            <p className="text-2xl text-foreground font-bold mb-6">₹{device.price.toLocaleString('en-IN')}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-8 border-y border-border/50">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-muted-foreground mb-1">
+                  <Cpu className="w-4 h-4" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest">Processor</span>
+                </div>
+                <p className="font-bold text-sm leading-tight">{device.specifications['Processor'] || 'N/A'}</p>
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-muted-foreground mb-1">
+                  <Zap className="w-4 h-4" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest">Memory</span>
+                </div>
+                <p className="font-bold text-sm leading-tight">{device.specifications['RAM'] || 'N/A'}</p>
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-muted-foreground mb-1">
+                  <Layout className="w-4 h-4" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest">Display</span>
+                </div>
+                <p className="font-bold text-sm leading-tight">{device.specifications['Display'] || device.specifications['Main Display'] || 'N/A'}</p>
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-muted-foreground mb-1">
+                  <HardDrive className="w-4 h-4" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest">Storage</span>
+                </div>
+                <p className="font-bold text-sm leading-tight">{device.specifications['Storage'] || 'N/A'}</p>
+              </div>
+            </div>
+
+            <section className="space-y-6">
+              <h3 className="text-2xl font-black tracking-tight border-l-4 border-primary pl-4 uppercase text-xs sm:text-lg">Detailed Technical Specifications</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border/50 rounded-2xl overflow-hidden border border-border">
+                {Object.entries(device.specifications).map(([key, value]) => (
+                  <div key={key} className="bg-card p-6 flex flex-col justify-center">
+                    <span className="font-bold text-muted-foreground text-[10px] uppercase tracking-[0.2em] mb-1">{key}</span>
+                    <span className="font-black text-foreground text-lg">{value}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          {/* Action Sidebar */}
+          <div className="space-y-6 lg:sticky lg:top-24">
+            <div className="bg-card p-8 rounded-3xl border-2 border-primary/10 shadow-xl space-y-8">
+              <div className="space-y-4">
+                <div className="flex items-center gap-4 group">
+                  <div className="bg-primary/10 p-3 rounded-2xl group-hover:bg-primary/20 transition-colors">
+                    <Truck className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Delivery</p>
+                    <p className="font-bold text-sm">Pan-India Express</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4 group">
+                  <div className="bg-primary/10 p-3 rounded-2xl group-hover:bg-primary/20 transition-colors">
+                    <ShieldCheck className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Warranty</p>
+                    <p className="font-bold text-sm">2 Year Official Support</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <Button asChild size="lg" className="w-full font-black text-sm uppercase tracking-widest h-14 rounded-2xl shadow-lg shadow-primary/25">
+                  <a href={device.productUrl} target="_blank" rel="noopener noreferrer">
+                    Official Store <ExternalLink className="w-4 h-4 ml-2" />
+                  </a>
+                </Button>
+                <Button size="lg" variant="secondary" className="w-full font-black text-sm uppercase tracking-widest h-14 rounded-2xl">
+                  Add to Comparison
+                </Button>
+              </div>
+            </div>
             
-            <p className="text-muted-foreground mb-8 leading-relaxed">
-              Experience the pinnacle of {device.category.toLowerCase()} technology with the {device.name}. 
-              Featuring industry-leading performance and a stunning design tailored for your lifestyle.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-card border shadow-sm">
-                <Truck className="w-5 h-5 text-primary" />
-                <div>
-                  <p className="text-xs font-bold uppercase text-muted-foreground">Shipping</p>
-                  <p className="text-sm font-medium">Free express delivery</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-card border shadow-sm">
-                <ShieldCheck className="w-5 h-5 text-primary" />
-                <div>
-                  <p className="text-xs font-bold uppercase text-muted-foreground">Warranty</p>
-                  <p className="text-sm font-medium">2 Year Protection</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-4 mt-auto">
-              <Button asChild size="lg" className="flex-1 bg-primary hover:bg-primary/90 h-12 text-white shadow-lg shadow-primary/20">
-                <a href={device.productUrl} target="_blank" rel="noopener noreferrer">
-                  View Official Store <ExternalLink className="w-4 h-4 ml-2" />
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" className="h-12 w-12 p-0">
-                <Share2 className="w-5 h-5" />
-              </Button>
+            <div className="bg-muted/30 p-6 rounded-2xl text-center space-y-2">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Last updated</p>
+              <p className="text-sm font-medium">May 2024 Market Data</p>
             </div>
           </div>
+
         </div>
-
-        {/* Specifications Table */}
-        <section className="bg-card rounded-2xl border shadow-sm overflow-hidden mb-12">
-          <div className="bg-muted/50 px-6 py-4 border-b">
-            <h3 className="font-headline font-bold text-lg">Detailed Specifications</h3>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            {Object.entries(device.specifications).map(([key, value], index) => (
-              <div 
-                key={key} 
-                className={`flex justify-between items-center p-6 border-b md:odd:border-r ${index >= Object.entries(device.specifications).length - 2 ? 'md:border-b-0' : ''}`}
-              >
-                <span className="font-semibold text-muted-foreground text-sm uppercase tracking-wider">{key}</span>
-                <span className="font-bold text-foreground">{value}</span>
-              </div>
-            ))}
-          </div>
-        </section>
       </main>
     </div>
   );

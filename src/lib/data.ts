@@ -7,8 +7,6 @@ export interface Device {
   category: DeviceCategory;
   brand: string;
   price: number;
-  imageUrl: string;
-  imageHint: string;
   specifications: Record<string, string | number>;
   rating: number;
   popularity: number;
@@ -22,8 +20,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Smartphone',
     brand: 'Samsung',
     price: 129999,
-    imageUrl: 'https://picsum.photos/seed/s24u/600/800',
-    imageHint: 'samsung smartphone',
     rating: 4.8,
     popularity: 98,
     productUrl: 'https://www.samsung.com/in/smartphones/galaxy-s24-ultra/',
@@ -35,7 +31,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '5000mAh',
       'Camera': '200MP Main + 50MP Periscope',
       'OS': 'Android 14',
-      'Weight': '232g'
+      'Weight': '232g',
+      'Build': 'Titanium Frame',
+      'NFC': 'Yes'
     }
   },
   {
@@ -44,8 +42,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Smartphone',
     brand: 'Apple',
     price: 148900,
-    imageUrl: 'https://picsum.photos/seed/ip15p/600/800',
-    imageHint: 'iphone smartphone',
     rating: 4.9,
     popularity: 99,
     productUrl: 'https://www.apple.com/in/iphone-15-pro/',
@@ -57,7 +53,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '4441mAh',
       'Camera': '48MP Main + 12MP Ultra Wide',
       'OS': 'iOS 17',
-      'Weight': '221g'
+      'Weight': '221g',
+      'Build': 'Titanium Design',
+      'NFC': 'Yes'
     }
   },
   {
@@ -66,8 +64,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Smartphone',
     brand: 'Google',
     price: 106999,
-    imageUrl: 'https://picsum.photos/seed/p8p/600/800',
-    imageHint: 'pixel smartphone',
     rating: 4.6,
     popularity: 85,
     productUrl: 'https://store.google.com/in/product/pixel_8_pro',
@@ -79,7 +75,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '5050mAh',
       'Camera': '50MP Main + 48MP Wide',
       'OS': 'Android 14',
-      'Weight': '213g'
+      'Weight': '213g',
+      'Build': 'Glass/Aluminum',
+      'NFC': 'Yes'
     }
   },
   {
@@ -88,8 +86,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Smartphone',
     brand: 'OnePlus',
     price: 64999,
-    imageUrl: 'https://picsum.photos/seed/op12/600/800',
-    imageHint: 'oneplus phone',
     rating: 4.7,
     popularity: 92,
     productUrl: 'https://www.oneplus.in/12',
@@ -101,7 +97,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '5400mAh',
       'Camera': '50MP Main + 64MP Periscope',
       'OS': 'OxygenOS 14',
-      'Weight': '220g'
+      'Weight': '220g',
+      'Charging': '100W SUPERVOOC',
+      'NFC': 'Yes'
     }
   },
   {
@@ -110,20 +108,20 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Smartphone',
     brand: 'Samsung',
     price: 164999,
-    imageUrl: 'https://picsum.photos/seed/fold6/600/800',
-    imageHint: 'foldable smartphone',
     rating: 4.7,
     popularity: 94,
     productUrl: 'https://www.samsung.com/in/smartphones/galaxy-z-fold6/',
     specifications: {
-      'Display': '7.6" Main + 6.3" Cover AMOLED',
+      'Main Display': '7.6" Dynamic AMOLED 2X',
+      'Cover Display': '6.3" Dynamic AMOLED 2X',
       'Processor': 'Snapdragon 8 Gen 3',
       'RAM': '12GB',
       'Storage': '256GB / 512GB / 1TB',
       'Battery': '4400mAh',
       'Camera': '50MP + 12MP + 10MP',
       'OS': 'Android 14',
-      'Weight': '239g'
+      'Weight': '239g',
+      'NFC': 'Yes'
     }
   },
   {
@@ -132,8 +130,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Smartphone',
     brand: 'Apple',
     price: 70900,
-    imageUrl: 'https://picsum.photos/seed/ip15/600/800',
-    imageHint: 'iphone 15',
     rating: 4.7,
     popularity: 96,
     productUrl: 'https://www.apple.com/in/shop/buy-iphone/iphone-15',
@@ -145,7 +141,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '3349mAh',
       'Camera': '48MP Main + 12MP Ultra Wide',
       'OS': 'iOS 17',
-      'Weight': '171g'
+      'Weight': '171g',
+      'Build': 'Aluminum/Glass',
+      'NFC': 'Yes'
     }
   },
   {
@@ -154,8 +152,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Smartphone',
     brand: 'Xiaomi',
     price: 99999,
-    imageUrl: 'https://picsum.photos/seed/xi14/600/800',
-    imageHint: 'xiaomi smartphone',
     rating: 4.8,
     popularity: 88,
     productUrl: 'https://www.mi.com/in/product/xiaomi-14-ultra/',
@@ -167,7 +163,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '5000mAh',
       'Camera': '50MP Quad Camera (Leica)',
       'OS': 'Xiaomi HyperOS',
-      'Weight': '219.8g'
+      'Weight': '219.8g',
+      'Build': 'Vegan Leather/Shield Glass',
+      'NFC': 'Yes'
     }
   },
   {
@@ -176,8 +174,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Smartphone',
     brand: 'Nothing',
     price: 39999,
-    imageUrl: 'https://picsum.photos/seed/np2/600/800',
-    imageHint: 'nothing phone',
     rating: 4.5,
     popularity: 82,
     productUrl: 'https://in.nothing.tech/pages/phone-2',
@@ -189,7 +185,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '4700mAh',
       'Camera': '50MP Dual Camera',
       'OS': 'Nothing OS 2.5',
-      'Weight': '201.2g'
+      'Weight': '201.2g',
+      'Interface': 'Glyph Interface',
+      'NFC': 'Yes'
     }
   },
   {
@@ -198,8 +196,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Laptop',
     brand: 'Apple',
     price: 199900,
-    imageUrl: 'https://picsum.photos/seed/mbp14/800/600',
-    imageHint: 'macbook pro',
     rating: 4.9,
     popularity: 95,
     productUrl: 'https://www.apple.com/in/macbook-pro/',
@@ -211,7 +207,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': 'Up to 18 hrs',
       'Graphics': '14-core GPU',
       'OS': 'macOS Sonoma',
-      'Weight': '1.61kg'
+      'Weight': '1.61kg',
+      'Ports': '3x Thunderbolt 4, HDMI, SDXC',
+      'Audio': '6-speaker system'
     }
   },
   {
@@ -220,8 +218,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Laptop',
     brand: 'Apple',
     price: 114900,
-    imageUrl: 'https://picsum.photos/seed/mba13/800/600',
-    imageHint: 'macbook air',
     rating: 4.8,
     popularity: 97,
     productUrl: 'https://www.apple.com/in/macbook-air/',
@@ -233,7 +229,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': 'Up to 18 hrs',
       'Graphics': '8 or 10-core GPU',
       'OS': 'macOS Sonoma',
-      'Weight': '1.24kg'
+      'Weight': '1.24kg',
+      'Ports': '2x Thunderbolt 4, MagSafe',
+      'Keyboard': 'Magic Keyboard'
     }
   },
   {
@@ -242,8 +240,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Laptop',
     brand: 'Dell',
     price: 139990,
-    imageUrl: 'https://picsum.photos/seed/xps13/800/600',
-    imageHint: 'dell laptop',
     rating: 4.5,
     popularity: 88,
     productUrl: 'https://www.dell.com/en-in/shop/laptops/xps-13-laptop/spd/xps-13-9340-laptop',
@@ -255,7 +251,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '55Wh',
       'Graphics': 'Intel Arc Graphics',
       'OS': 'Windows 11 Home',
-      'Weight': '1.19kg'
+      'Weight': '1.19kg',
+      'Ports': '2x Thunderbolt 4',
+      'Keyboard': 'Seamless glass touchpad'
     }
   },
   {
@@ -264,8 +262,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Laptop',
     brand: 'ASUS',
     price: 174990,
-    imageUrl: 'https://picsum.photos/seed/g14/800/600',
-    imageHint: 'gaming laptop',
     rating: 4.7,
     popularity: 91,
     productUrl: 'https://rog.asus.com/in/laptops/rog-zephyrus/rog-zephyrus-g14-2024/',
@@ -277,7 +273,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '73Wh',
       'Graphics': 'RTX 4060 / 4070',
       'OS': 'Windows 11 Home',
-      'Weight': '1.50kg'
+      'Weight': '1.50kg',
+      'Audio': '4-speaker system (Dolby)',
+      'Keyboard': 'Single-zone RGB'
     }
   },
   {
@@ -286,8 +284,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Laptop',
     brand: 'HP',
     price: 164999,
-    imageUrl: 'https://picsum.photos/seed/hp-spec/800/600',
-    imageHint: 'hp laptop',
     rating: 4.6,
     popularity: 84,
     productUrl: 'https://www.hp.com/in-en/shop/hp-spectre-x360-2-in-1-laptop-14-eu0556tu-9r3n2pa.html',
@@ -299,7 +295,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '71Wh',
       'Graphics': 'Intel Arc Graphics',
       'OS': 'Windows 11 Pro',
-      'Weight': '1.45kg'
+      'Weight': '1.45kg',
+      'Form Factor': '2-in-1 Convertible',
+      'Audio': 'Poly Studio Tuning'
     }
   },
   {
@@ -308,8 +306,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Laptop',
     brand: 'Lenovo',
     price: 104990,
-    imageUrl: 'https://picsum.photos/seed/yoga/800/600',
-    imageHint: 'lenovo laptop',
     rating: 4.4,
     popularity: 80,
     productUrl: 'https://www.lenovo.com/in/en/p/laptops/yoga/yoga-slim-series/yoga-slim-7i-gen-9-(14-inch-intel)/len101y0044',
@@ -321,7 +317,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '65Wh',
       'Graphics': 'Intel Arc Graphics',
       'OS': 'Windows 11 Home',
-      'Weight': '1.39kg'
+      'Weight': '1.39kg',
+      'Ports': '2x USB-C (Thunderbolt)',
+      'Build': 'Aluminum Chassis'
     }
   },
   {
@@ -330,8 +328,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Laptop',
     brand: 'ASUS',
     price: 96990,
-    imageUrl: 'https://picsum.photos/seed/zen/800/600',
-    imageHint: 'asus laptop',
     rating: 4.5,
     popularity: 86,
     productUrl: 'https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-14-oled-ux3405/',
@@ -343,7 +339,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': '75Wh',
       'Graphics': 'Intel Arc Graphics',
       'OS': 'Windows 11 Home',
-      'Weight': '1.20kg'
+      'Weight': '1.20kg',
+      'Build': 'Eco-friendly Ceramic',
+      'Audio': 'Harman Kardon'
     }
   },
   {
@@ -352,8 +350,6 @@ export const MOCK_DEVICES: Device[] = [
     category: 'Laptop',
     brand: 'Microsoft',
     price: 116999,
-    imageUrl: 'https://picsum.photos/seed/surf/800/600',
-    imageHint: 'surface laptop',
     rating: 4.4,
     popularity: 78,
     productUrl: 'https://www.microsoft.com/en-in/surface/devices/surface-laptop-7th-edition',
@@ -365,7 +361,9 @@ export const MOCK_DEVICES: Device[] = [
       'Battery': 'Up to 20 hrs',
       'Graphics': 'Qualcomm Adreno GPU',
       'OS': 'Windows 11 Home',
-      'Weight': '1.34kg'
+      'Weight': '1.34kg',
+      'AI Processor': 'Qualcomm Hexagon NPU',
+      'Ports': '2x USB-C, 1x USB-A'
     }
   }
 ];

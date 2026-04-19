@@ -1,28 +1,69 @@
-
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { MOCK_DEVICES, type DeviceCategory, type Device } from '@/lib/data';
 import { DeviceCard } from '@/components/DeviceCard';
 import { ComparisonTray } from '@/components/ComparisonTray';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, SlidersHorizontal, Layers } from 'lucide-react';
+import { Search, SlidersHorizontal, Layers, X, Filter, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetFooter,
+} from "@/components/ui/sheet";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
 
 export default function CatalogPage() {
+  const [mounted, setMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<DeviceCategory | 'All'>('All');
   const [selectedDevices, setSelectedDevices] = useState<Device[]>([]);
+  
+  // Advanced Filter State
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [priceRange, setPriceRange] = useState<number[]>([0, 500000]);
+  const [minRating, setMinRating] = useState<number>(0);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const allBrands = useMemo(() => {
+    const brands = new Set(MOCK_DEVICES.map(d => d.brand));
+    return Array.from(brands).sort();
+  }, []);
+
+  const maxPriceInCatalog = useMemo(() => {
+    return Math.max(...MOCK_DEVICES.map(d => d.price), 500000);
+  }, []);
+
+  // Update price range upper bound when max price is known
+  useEffect(() => {
+    setPriceRange([0, maxPriceInCatalog]);
+  }, [maxPriceInCatalog]);
 
   const filteredDevices = useMemo(() => {
     return MOCK_DEVICES.filter(device => {
       const matchesSearch = device.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             device.brand.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = activeCategory === 'All' || device.category === activeCategory;
-      return matchesSearch && matchesCategory;
+      const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(device.brand);
+      const matchesPrice = device.price >= priceRange[0] && device.price <= priceRange[1];
+      const matchesRating = device.rating >= minRating;
+
+      return matchesSearch && matchesCategory && matchesBrand && matchesPrice && matchesRating;
     });
-  }, [searchQuery, activeCategory]);
+  }, [searchQuery, activeCategory, selectedBrands, priceRange, minRating]);
 
   const toggleComparison = (device: Device) => {
     setSelectedDevices(prev => {
@@ -30,18 +71,26 @@ export default function CatalogPage() {
       if (isSelected) {
         return prev.filter(d => d.id !== device.id);
       }
-      if (prev.length >= 3) {
-        return prev; // Limit to 3
-      }
+      if (prev.length >= 3) return prev;
       return [...prev, device];
     });
   };
 
-  const clearComparison = () => setSelectedDevices([]);
+  const resetFilters = () => {
+    setSelectedBrands([]);
+    setPriceRange([0, maxPriceInCatalog]);
+    setMinRating(0);
+    setSearchQuery('');
+  };
+
+  const activeFilterCount = (selectedBrands.length > 0 ? 1 : 0) + 
+                            (minRating > 0 ? 1 : 0) + 
+                            (priceRange[1] < maxPriceInCatalog || priceRange[0] > 0 ? 1 : 0);
+
+  if (!mounted) return null;
 
   return (
     <div className="min-h-screen bg-background pb-32">
-      {/* Dynamic Header */}
       <header className="bg-card border-b-4 border-primary/10 pt-16 pb-12 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-10">
@@ -69,9 +118,115 @@ export default function CatalogPage() {
                 />
               </div>
               <div className="flex gap-2">
-                 <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold border-2 hover:bg-muted">
-                  <SlidersHorizontal className="w-4 h-4 mr-2" /> Filters
-                </Button>
+                <Sheet>
+                  <SheetTrigger asChild>
+                    <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold border-2 hover:bg-muted relative">
+                      <SlidersHorizontal className="w-4 h-4 mr-2" /> 
+                      Filters
+                      {activeFilterCount > 0 && (
+                        <span className="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center border-2 border-background">
+                          {activeFilterCount}
+                        </span>
+                      )}
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent className="w-full sm:max-w-md flex flex-col p-0">
+                    <SheetHeader className="p-6 border-b">
+                      <div className="flex items-center justify-between">
+                        <SheetTitle className="text-2xl font-black uppercase tracking-tighter">Refine Registry</SheetTitle>
+                        <Button variant="ghost" size="sm" onClick={resetFilters} className="text-[10px] font-black uppercase tracking-widest">
+                          Reset All
+                        </Button>
+                      </div>
+                      <SheetDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                        Adjust parameters for targeted engineering comparison.
+                      </SheetDescription>
+                    </SheetHeader>
+                    
+                    <ScrollArea className="flex-1 px-6">
+                      <div className="py-8 space-y-10">
+                        {/* Price Range */}
+                        <div className="space-y-6">
+                          <div className="flex items-center justify-between">
+                            <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Price Matrix (₹)</Label>
+                            <span className="text-xs font-black tabular-nums">
+                              ₹{priceRange[0].toLocaleString()} - ₹{priceRange[1].toLocaleString()}
+                            </span>
+                          </div>
+                          <Slider
+                            defaultValue={[0, maxPriceInCatalog]}
+                            max={maxPriceInCatalog}
+                            step={1000}
+                            value={priceRange}
+                            onValueChange={setPriceRange}
+                            className="py-4"
+                          />
+                        </div>
+
+                        <Separator />
+
+                        {/* Brands */}
+                        <div className="space-y-6">
+                          <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Brand Distribution</Label>
+                          <div className="grid grid-cols-2 gap-4">
+                            {allBrands.map((brand) => (
+                              <div key={brand} className="flex items-center space-x-2">
+                                <Checkbox 
+                                  id={`brand-${brand}`} 
+                                  checked={selectedBrands.includes(brand)}
+                                  onCheckedChange={(checked) => {
+                                    setSelectedBrands(prev => 
+                                      checked 
+                                      ? [...prev, brand] 
+                                      : prev.filter(b => b !== brand)
+                                    );
+                                  }}
+                                />
+                                <Label 
+                                  htmlFor={`brand-${brand}`}
+                                  className="text-xs font-bold uppercase tracking-tight cursor-pointer"
+                                >
+                                  {brand}
+                                </Label>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <Separator />
+
+                        {/* Rating */}
+                        <div className="space-y-6">
+                          <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Minimum Engineering Score</Label>
+                          <div className="flex gap-2">
+                            {[0, 3, 4, 4.5, 4.8].map((rating) => (
+                              <Button
+                                key={rating}
+                                variant={minRating === rating ? "default" : "outline"}
+                                size="sm"
+                                onClick={() => setMinRating(rating)}
+                                className="flex-1 h-10 rounded-xl text-[10px] font-black"
+                              >
+                                {rating === 0 ? "ALL" : (
+                                  <span className="flex items-center">
+                                    {rating}<Star className="w-3 h-3 ml-1 fill-current" />
+                                  </span>
+                                )}
+                              </Button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </ScrollArea>
+
+                    <SheetFooter className="p-6 border-t bg-muted/20">
+                      <Button className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-[10px]">
+                        Apply Matrix Configuration
+                      </Button>
+                    </SheetFooter>
+                  </SheetContent>
+                </Sheet>
+
                 <div className="bg-primary/5 px-4 flex items-center rounded-xl border-2 border-primary/20">
                   <span className="text-xs font-black text-primary uppercase">{filteredDevices.length} ENTRIES</span>
                 </div>
@@ -82,7 +237,6 @@ export default function CatalogPage() {
       </header>
 
       <main className="max-w-7xl mx-auto px-6 py-12">
-        {/* Navigation Filters */}
         <div className="flex items-center justify-center mb-16">
           <Tabs 
             value={activeCategory} 
@@ -97,7 +251,6 @@ export default function CatalogPage() {
           </Tabs>
         </div>
 
-        {/* Data Grid */}
         {filteredDevices.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {filteredDevices.map(device => (
@@ -111,10 +264,11 @@ export default function CatalogPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-32 text-center bg-muted/20 rounded-[3rem] border-4 border-dashed border-border">
-            <h3 className="text-2xl font-black mb-3 uppercase tracking-tighter">Database empty</h3>
-            <p className="text-muted-foreground font-medium uppercase text-xs tracking-widest">No specifications match your search query.</p>
-            <Button variant="link" className="mt-6 text-primary font-black uppercase tracking-widest" onClick={() => {setSearchQuery(''); setActiveCategory('All');}}>
-              Reset Database
+            <Filter className="w-16 h-16 text-muted-foreground/30 mb-6" />
+            <h3 className="text-2xl font-black mb-3 uppercase tracking-tighter">Registry Filter mismatch</h3>
+            <p className="text-muted-foreground font-medium uppercase text-xs tracking-widest">No entries meet the current technical parameters.</p>
+            <Button variant="link" className="mt-6 text-primary font-black uppercase tracking-widest" onClick={resetFilters}>
+              Clear Matrix Parameters
             </Button>
           </div>
         )}
@@ -123,7 +277,7 @@ export default function CatalogPage() {
       <ComparisonTray 
         selectedDevices={selectedDevices} 
         onRemove={(id) => setSelectedDevices(prev => prev.filter(d => d.id !== id))}
-        onClear={clearComparison}
+        onClear={() => setSelectedDevices([])}
       />
     </div>
   );

@@ -15,7 +15,8 @@ import {
   Cpu,
   Zap,
   Layout,
-  HardDrive
+  HardDrive,
+  Info
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -35,6 +36,9 @@ export default function DeviceDetailPage() {
     );
   }
 
+  // Group specs for quick highlights
+  const getHighlight = (key: string) => device.specifications[key] || device.specifications[Object.keys(device.specifications).find(k => k.toLowerCase().includes(key.toLowerCase())) || ''] || 'N/A';
+
   return (
     <div className="min-h-screen bg-background">
       <nav className="bg-card border-b py-4 px-6 sticky top-0 z-40 shadow-sm">
@@ -44,12 +48,12 @@ export default function DeviceDetailPage() {
               <ChevronLeft className="w-6 h-6" />
             </Button>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground leading-none">{device.brand}</span>
-              <h1 className="text-lg font-black tracking-tight">{device.name}</h1>
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground leading-none">{device.brand}</span>
+              <h1 className="text-lg font-black tracking-tight uppercase">{device.name}</h1>
             </div>
           </div>
-          <Button size="sm" variant="outline" className="hidden sm:flex rounded-full">
-            <Share2 className="w-4 h-4 mr-2" /> Share Specs
+          <Button size="sm" variant="outline" className="hidden sm:flex rounded-full border-2 font-bold">
+            <Share2 className="w-4 h-4 mr-2" /> Export JSON
           </Button>
         </div>
       </nav>
@@ -57,106 +61,124 @@ export default function DeviceDetailPage() {
       <main className="max-w-6xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
           
-          {/* Main Info Header */}
-          <div className="lg:col-span-2 space-y-8">
-            <div className="space-y-4">
+          <div className="lg:col-span-2 space-y-12">
+            {/* Main Header */}
+            <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <Badge className="bg-primary px-3 py-1 text-xs uppercase font-bold tracking-widest">{device.category}</Badge>
-                <div className="flex items-center text-sm font-bold text-yellow-600 bg-yellow-50 px-3 py-1 rounded-full border border-yellow-200">
-                  <Star className="w-4 h-4 fill-yellow-600 mr-1.5" />
-                  {device.rating} Score
+                <Badge className="bg-primary px-3 py-1 text-[10px] uppercase font-black tracking-widest">{device.category}</Badge>
+                <div className="flex items-center text-xs font-black text-yellow-700 bg-yellow-100 px-3 py-1 rounded-full">
+                  <Star className="w-4 h-4 fill-yellow-700 mr-1.5" />
+                  TECHNICAL SCORE {device.rating}
                 </div>
               </div>
-              <h2 className="text-5xl font-black font-headline tracking-tighter leading-none">{device.name}</h2>
-              <div className="flex items-baseline gap-2">
-                <span className="text-4xl font-black text-primary">₹{device.price.toLocaleString('en-IN')}</span>
-                <span className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Market Price</span>
+              <h2 className="text-6xl font-black tracking-tighter leading-[0.85] uppercase">{device.name}</h2>
+              <div className="flex items-baseline gap-4">
+                <span className="text-5xl font-black text-primary">₹{device.price.toLocaleString('en-IN')}</span>
+                <span className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em]">Current Market Value</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-8 border-y border-border/50">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                  <Cpu className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest">Processor</span>
+            {/* Quick Specs Matrix */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-8 bg-card rounded-3xl border-2 border-border shadow-inner">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Cpu className="w-4 h-4 stroke-[2.5px]" />
+                  <span className="text-[10px] font-black uppercase tracking-widest leading-none">Processor</span>
                 </div>
-                <p className="font-bold text-sm leading-tight">{device.specifications['Processor'] || 'N/A'}</p>
+                <p className="font-black text-sm leading-tight uppercase">{getHighlight('Processor') || getHighlight('Chipset')}</p>
               </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                  <Zap className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest">Memory</span>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Zap className="w-4 h-4 stroke-[2.5px]" />
+                  <span className="text-[10px] font-black uppercase tracking-widest leading-none">Memory</span>
                 </div>
-                <p className="font-bold text-sm leading-tight">{device.specifications['RAM'] || 'N/A'}</p>
+                <p className="font-black text-sm leading-tight uppercase">{getHighlight('RAM') || getHighlight('Memory')}</p>
               </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                  <Layout className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest">Display</span>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Layout className="w-4 h-4 stroke-[2.5px]" />
+                  <span className="text-[10px] font-black uppercase tracking-widest leading-none">Visuals</span>
                 </div>
-                <p className="font-bold text-sm leading-tight">{device.specifications['Display'] || device.specifications['Main Display'] || 'N/A'}</p>
+                <p className="font-black text-sm leading-tight uppercase">{getHighlight('Display')}</p>
               </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                  <HardDrive className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest">Storage</span>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <HardDrive className="w-4 h-4 stroke-[2.5px]" />
+                  <span className="text-[10px] font-black uppercase tracking-widest leading-none">Storage</span>
                 </div>
-                <p className="font-bold text-sm leading-tight">{device.specifications['Storage'] || 'N/A'}</p>
+                <p className="font-black text-sm leading-tight uppercase">{getHighlight('Storage')}</p>
               </div>
             </div>
 
-            <section className="space-y-6">
-              <h3 className="text-2xl font-black tracking-tight border-l-4 border-primary pl-4 uppercase text-xs sm:text-lg">Detailed Technical Specifications</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border/50 rounded-2xl overflow-hidden border border-border">
+            {/* Detailed Technical Stack */}
+            <section className="space-y-8">
+              <div className="flex items-center gap-4">
+                <div className="h-px flex-1 bg-border" />
+                <h3 className="text-xs font-black uppercase tracking-[0.4em] text-muted-foreground">Full Technical Stack</h3>
+                <div className="h-px flex-1 bg-border" />
+              </div>
+              <div className="grid grid-cols-1 gap-4">
                 {Object.entries(device.specifications).map(([key, value]) => (
-                  <div key={key} className="bg-card p-6 flex flex-col justify-center">
-                    <span className="font-bold text-muted-foreground text-[10px] uppercase tracking-[0.2em] mb-1">{key}</span>
-                    <span className="font-black text-foreground text-lg">{value}</span>
+                  <div key={key} className="bg-card group p-6 flex flex-col sm:flex-row sm:items-center justify-between border-2 border-border rounded-2xl hover:border-primary/50 transition-colors">
+                    <div className="flex items-center gap-3 mb-2 sm:mb-0">
+                      <div className="w-2 h-2 rounded-full bg-primary" />
+                      <span className="font-black text-muted-foreground text-[10px] uppercase tracking-widest">{key}</span>
+                    </div>
+                    <span className="font-black text-foreground text-sm uppercase text-left sm:text-right max-w-lg">{value}</span>
                   </div>
                 ))}
               </div>
             </section>
           </div>
 
-          {/* Action Sidebar */}
+          {/* Action Hub */}
           <div className="space-y-6 lg:sticky lg:top-24">
-            <div className="bg-card p-8 rounded-3xl border-2 border-primary/10 shadow-xl space-y-8">
-              <div className="space-y-4">
-                <div className="flex items-center gap-4 group">
-                  <div className="bg-primary/10 p-3 rounded-2xl group-hover:bg-primary/20 transition-colors">
+            <div className="bg-card p-10 rounded-[2.5rem] border-4 border-primary/5 shadow-2xl space-y-10">
+              <div className="space-y-6">
+                <div className="flex items-center gap-5">
+                  <div className="bg-primary/10 p-4 rounded-2xl">
                     <Truck className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Delivery</p>
-                    <p className="font-bold text-sm">Pan-India Express</p>
+                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Distribution</p>
+                    <p className="font-black text-sm uppercase">Global Express</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 group">
-                  <div className="bg-primary/10 p-3 rounded-2xl group-hover:bg-primary/20 transition-colors">
+                <div className="flex items-center gap-5">
+                  <div className="bg-primary/10 p-4 rounded-2xl">
                     <ShieldCheck className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Warranty</p>
-                    <p className="font-bold text-sm">2 Year Official Support</p>
+                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Certification</p>
+                    <p className="font-black text-sm uppercase">Official OEM Warranty</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-5">
+                  <div className="bg-primary/10 p-4 rounded-2xl">
+                    <Info className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Data Integrity</p>
+                    <p className="font-black text-sm uppercase">Verified May 2024</p>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <Button asChild size="lg" className="w-full font-black text-sm uppercase tracking-widest h-14 rounded-2xl shadow-lg shadow-primary/25">
+              <div className="space-y-4">
+                <Button asChild size="lg" className="w-full font-black text-xs uppercase tracking-[0.2em] h-16 rounded-3xl shadow-xl shadow-primary/20">
                   <a href={device.productUrl} target="_blank" rel="noopener noreferrer">
-                    Official Store <ExternalLink className="w-4 h-4 ml-2" />
+                    Official Portal <ExternalLink className="w-4 h-4 ml-2" />
                   </a>
                 </Button>
-                <Button size="lg" variant="secondary" className="w-full font-black text-sm uppercase tracking-widest h-14 rounded-2xl">
-                  Add to Comparison
+                <Button size="lg" variant="secondary" className="w-full font-black text-xs uppercase tracking-[0.2em] h-16 rounded-3xl border-2">
+                  Bookmark Entry
                 </Button>
               </div>
             </div>
             
-            <div className="bg-muted/30 p-6 rounded-2xl text-center space-y-2">
-              <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Last updated</p>
-              <p className="text-sm font-medium">May 2024 Market Data</p>
+            <div className="bg-muted/30 p-8 rounded-[2rem] text-center border-2 border-dashed">
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] mb-2">Registry ID</p>
+              <p className="text-xs font-mono font-bold uppercase">{device.id.replace(/-/g, ':')}</p>
             </div>
           </div>
 

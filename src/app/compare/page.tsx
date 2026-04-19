@@ -71,7 +71,13 @@ export default function ComparisonPage() {
                       <th key={device.id} className="p-6 text-left min-w-[250px] align-top border-l first:border-l-0">
                         <div className="space-y-4">
                           <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white border shadow-sm mb-4">
-                            <Image src={device.imageUrl} alt={device.name} fill className="object-contain p-4" />
+                            <Image 
+                              src={device.imageUrl} 
+                              alt={device.name} 
+                              fill 
+                              className="object-contain p-4"
+                              data-ai-hint={`${device.brand.toLowerCase()} photo`}
+                            />
                             <button 
                               className="absolute top-2 right-2 p-1.5 bg-background/80 backdrop-blur hover:bg-destructive hover:text-white rounded-full transition-colors shadow-sm"
                               onClick={() => {
@@ -86,7 +92,7 @@ export default function ComparisonPage() {
                             <p className="text-[10px] font-bold uppercase tracking-widest text-primary mb-1">{device.brand}</p>
                             <h4 className="text-lg font-bold leading-tight mb-1">{device.name}</h4>
                             <div className="flex items-center gap-3">
-                              <span className="text-lg font-bold text-foreground">${device.price}</span>
+                              <span className="text-lg font-bold text-foreground">₹{device.price.toLocaleString('en-IN')}</span>
                               <div className="flex items-center text-xs text-yellow-600 font-bold bg-yellow-50 px-1.5 py-0.5 rounded">
                                 <Star className="w-3 h-3 fill-yellow-600 mr-1" />
                                 {device.rating}

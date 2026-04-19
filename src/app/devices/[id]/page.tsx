@@ -51,6 +51,7 @@ export default function DeviceDetailPage() {
                 alt={device.name} 
                 fill 
                 className="object-contain p-8"
+                data-ai-hint={`${device.category.toLowerCase()} front`}
               />
             </div>
             <div className="grid grid-cols-4 gap-4">
@@ -61,6 +62,7 @@ export default function DeviceDetailPage() {
                     alt={`${device.name} ${i}`} 
                     fill 
                     className="object-contain p-2 opacity-70"
+                    data-ai-hint={`${device.brand.toLowerCase()} angle`}
                   />
                 </div>
               ))}
@@ -78,7 +80,7 @@ export default function DeviceDetailPage() {
             </div>
 
             <h2 className="text-4xl font-headline font-bold mb-2">{device.name}</h2>
-            <p className="text-xl text-primary font-bold mb-6">${device.price}</p>
+            <p className="text-xl text-primary font-bold mb-6">₹{device.price.toLocaleString('en-IN')}</p>
             
             <p className="text-muted-foreground mb-8 leading-relaxed">
               Experience the pinnacle of {device.category.toLowerCase()} technology with the {device.name}. 

@@ -19,7 +19,7 @@ export const MOCK_DEVICES: Device[] = [
     name: 'Samsung Galaxy S24 Ultra',
     category: 'Smartphone',
     brand: 'Samsung',
-    price: 1299,
+    price: 129999,
     imageUrl: 'https://picsum.photos/seed/s24u/600/800',
     rating: 4.8,
     popularity: 98,
@@ -39,7 +39,7 @@ export const MOCK_DEVICES: Device[] = [
     name: 'iPhone 15 Pro Max',
     category: 'Smartphone',
     brand: 'Apple',
-    price: 1199,
+    price: 148900,
     imageUrl: 'https://picsum.photos/seed/ip15p/600/800',
     rating: 4.9,
     popularity: 99,
@@ -59,7 +59,7 @@ export const MOCK_DEVICES: Device[] = [
     name: 'Google Pixel 8 Pro',
     category: 'Smartphone',
     brand: 'Google',
-    price: 999,
+    price: 106999,
     imageUrl: 'https://picsum.photos/seed/p8p/600/800',
     rating: 4.6,
     popularity: 85,
@@ -75,11 +75,31 @@ export const MOCK_DEVICES: Device[] = [
     }
   },
   {
+    id: 'oneplus-12',
+    name: 'OnePlus 12',
+    category: 'Smartphone',
+    brand: 'OnePlus',
+    price: 64999,
+    imageUrl: 'https://picsum.photos/seed/op12/600/800',
+    rating: 4.7,
+    popularity: 90,
+    specifications: {
+      'Display': '6.82" ProXDR AMOLED',
+      'Processor': 'Snapdragon 8 Gen 3',
+      'RAM': '12GB / 16GB',
+      'Storage': '256GB / 512GB',
+      'Battery': '5400mAh',
+      'Camera': '50MP Main + 64MP Telephoto',
+      'OS': 'OxygenOS 14',
+      'Weight': '220g'
+    }
+  },
+  {
     id: 'macbook-pro-m3',
     name: 'MacBook Pro 14 (M3 Pro)',
     category: 'Laptop',
     brand: 'Apple',
-    price: 1999,
+    price: 199900,
     imageUrl: 'https://picsum.photos/seed/mbp14/800/600',
     rating: 4.9,
     popularity: 95,
@@ -99,7 +119,7 @@ export const MOCK_DEVICES: Device[] = [
     name: 'Dell XPS 13 (2024)',
     category: 'Laptop',
     brand: 'Dell',
-    price: 1299,
+    price: 139990,
     imageUrl: 'https://picsum.photos/seed/xps13/800/600',
     rating: 4.5,
     popularity: 88,
@@ -119,7 +139,7 @@ export const MOCK_DEVICES: Device[] = [
     name: 'ASUS ROG Zephyrus G14',
     category: 'Laptop',
     brand: 'ASUS',
-    price: 1599,
+    price: 174990,
     imageUrl: 'https://picsum.photos/seed/g14/800/600',
     rating: 4.7,
     popularity: 92,
@@ -132,6 +152,26 @@ export const MOCK_DEVICES: Device[] = [
       'Graphics': 'NVIDIA RTX 4060 8GB',
       'OS': 'Windows 11 Home',
       'Weight': '1.72kg'
+    }
+  },
+  {
+    id: 'hp-spectre-x360',
+    name: 'HP Spectre x360 14',
+    category: 'Laptop',
+    brand: 'HP',
+    price: 154999,
+    imageUrl: 'https://picsum.photos/seed/hp-spec/800/600',
+    rating: 4.6,
+    popularity: 82,
+    specifications: {
+      'Display': '14" 2.8K OLED Touch',
+      'Processor': 'Intel Core Ultra 5 125H',
+      'RAM': '16GB LPDDR5x',
+      'Storage': '512GB Gen4 SSD',
+      'Battery': '66Wh',
+      'Graphics': 'Intel Arc Graphics',
+      'OS': 'Windows 11 Pro',
+      'Weight': '1.45kg'
     }
   }
 ];

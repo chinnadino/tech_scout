@@ -6,7 +6,7 @@ import { DeviceCard } from '@/components/DeviceCard';
 import { ComparisonTray } from '@/components/ComparisonTray';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, SlidersHorizontal, Layers, X, Filter, Star } from 'lucide-react';
+import { Search, SlidersHorizontal, Layers, X, Filter, Star, Smartphone, Laptop } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -16,12 +16,14 @@ import {
   SheetTitle,
   SheetTrigger,
   SheetFooter,
+  SheetClose,
 } from "@/components/ui/sheet";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export default function CatalogPage() {
   const [mounted, setMounted] = useState(false);
@@ -38,19 +40,30 @@ export default function CatalogPage() {
     setMounted(true);
   }, []);
 
-  const allBrands = useMemo(() => {
-    const brands = new Set(MOCK_DEVICES.map(d => d.brand));
+  const allBrandsByCategory = useMemo(() => {
+    const brands = new Set(
+      MOCK_DEVICES
+        .filter(d => activeCategory === 'All' || d.category === activeCategory)
+        .map(d => d.brand)
+    );
     return Array.from(brands).sort();
-  }, []);
+  }, [activeCategory]);
 
   const maxPriceInCatalog = useMemo(() => {
     return Math.max(...MOCK_DEVICES.map(d => d.price), 500000);
   }, []);
 
-  // Update price range upper bound when max price is known
   useEffect(() => {
     setPriceRange([0, maxPriceInCatalog]);
   }, [maxPriceInCatalog]);
+
+  // Clear brands that don't belong to the new category when it changes
+  useEffect(() => {
+    if (activeCategory !== 'All') {
+      const validBrands = new Set(MOCK_DEVICES.filter(d => d.category === activeCategory).map(d => d.brand));
+      setSelectedBrands(prev => prev.filter(brand => validBrands.has(brand)));
+    }
+  }, [activeCategory]);
 
   const filteredDevices = useMemo(() => {
     return MOCK_DEVICES.filter(device => {
@@ -81,11 +94,13 @@ export default function CatalogPage() {
     setPriceRange([0, maxPriceInCatalog]);
     setMinRating(0);
     setSearchQuery('');
+    setActiveCategory('All');
   };
 
   const activeFilterCount = (selectedBrands.length > 0 ? 1 : 0) + 
                             (minRating > 0 ? 1 : 0) + 
-                            (priceRange[1] < maxPriceInCatalog || priceRange[0] > 0 ? 1 : 0);
+                            (priceRange[1] < maxPriceInCatalog || priceRange[0] > 0 ? 1 : 0) +
+                            (activeCategory !== 'All' ? 1 : 0);
 
   if (!mounted) return null;
 
@@ -145,7 +160,50 @@ export default function CatalogPage() {
                     
                     <ScrollArea className="flex-1 px-6">
                       <div className="py-8 space-y-10">
-                        {/* Price Range */}
+                        {/* 1. Category Selection */}
+                        <div className="space-y-6">
+                          <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Data Registry Type</Label>
+                          <RadioGroup 
+                            value={activeCategory} 
+                            onValueChange={(v) => setActiveCategory(v as any)}
+                            className="grid grid-cols-3 gap-2"
+                          >
+                            <div>
+                              <RadioGroupItem value="All" id="all-type" className="peer sr-only" />
+                              <Label
+                                htmlFor="all-type"
+                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer"
+                              >
+                                <Layers className="mb-2 h-5 w-5" />
+                                <span className="text-[9px] font-black uppercase">All</span>
+                              </Label>
+                            </div>
+                            <div>
+                              <RadioGroupItem value="Smartphone" id="phone-type" className="peer sr-only" />
+                              <Label
+                                htmlFor="phone-type"
+                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer"
+                              >
+                                <Smartphone className="mb-2 h-5 w-5" />
+                                <span className="text-[9px] font-black uppercase">Mobiles</span>
+                              </Label>
+                            </div>
+                            <div>
+                              <RadioGroupItem value="Laptop" id="laptop-type" className="peer sr-only" />
+                              <Label
+                                htmlFor="laptop-type"
+                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer"
+                              >
+                                <Laptop className="mb-2 h-5 w-5" />
+                                <span className="text-[9px] font-black uppercase">Laptops</span>
+                              </Label>
+                            </div>
+                          </RadioGroup>
+                        </div>
+
+                        <Separator />
+
+                        {/* 2. Price Range */}
                         <div className="space-y-6">
                           <div className="flex items-center justify-between">
                             <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Price Matrix (₹)</Label>
@@ -165,11 +223,14 @@ export default function CatalogPage() {
 
                         <Separator />
 
-                        {/* Brands */}
+                        {/* 3. Brands (Contextual) */}
                         <div className="space-y-6">
-                          <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Brand Distribution</Label>
+                          <div className="flex items-center justify-between">
+                            <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Brand Distribution</Label>
+                            <span className="text-[9px] font-bold text-muted-foreground uppercase">{allBrandsByCategory.length} Available</span>
+                          </div>
                           <div className="grid grid-cols-2 gap-4">
-                            {allBrands.map((brand) => (
+                            {allBrandsByCategory.map((brand) => (
                               <div key={brand} className="flex items-center space-x-2">
                                 <Checkbox 
                                   id={`brand-${brand}`} 
@@ -195,7 +256,7 @@ export default function CatalogPage() {
 
                         <Separator />
 
-                        {/* Rating */}
+                        {/* 4. Rating */}
                         <div className="space-y-6">
                           <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Minimum Engineering Score</Label>
                           <div className="flex gap-2">
@@ -220,9 +281,11 @@ export default function CatalogPage() {
                     </ScrollArea>
 
                     <SheetFooter className="p-6 border-t bg-muted/20">
-                      <Button className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-[10px]">
-                        Apply Matrix Configuration
-                      </Button>
+                      <SheetClose asChild>
+                        <Button className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-[10px] bg-primary hover:bg-primary/90">
+                          Apply Matrix Configuration
+                        </Button>
+                      </SheetClose>
                     </SheetFooter>
                   </SheetContent>
                 </Sheet>

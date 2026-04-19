@@ -1,10 +1,11 @@
+
 'use client';
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { MOCK_DEVICES, type Device } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { ComparisonSummary } from '@/components/ComparisonSummary';
-import { ChevronLeft, Plus, X, ArrowRightLeft, Star, ExternalLink, Database, Search } from 'lucide-react';
+import { ChevronLeft, Plus, X, ArrowRightLeft, Star, ExternalLink, Database, Search, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ComparisonPage() {
@@ -16,14 +17,12 @@ export default function ComparisonPage() {
     .map(id => MOCK_DEVICES.find(d => d.id === id))
     .filter((d): d is Device => !!d);
 
-  // Group all unique specification keys from all compared devices
   const allSpecKeys = Array.from(
     new Set(devices.flatMap(d => Object.keys(d.specifications)))
   ).sort();
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      {/* Matrix Navigation */}
       <nav className="bg-card/95 backdrop-blur-md border-b-4 border-primary/10 py-6 px-8 sticky top-0 z-50">
         <div className="max-w-[1800px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-8">
@@ -68,10 +67,8 @@ export default function ComparisonPage() {
           </div>
         ) : (
           <>
-            {/* AI Analytical Insights */}
             <ComparisonSummary devices={devices} />
 
-            {/* Precision Comparison Grid */}
             <div className="bg-card rounded-[3.5rem] border-4 border-border shadow-2xl overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse table-fixed">
@@ -112,42 +109,48 @@ export default function ComparisonPage() {
                                 <span className="text-4xl font-black tracking-tighter">₹{device.price.toLocaleString('en-IN')}</span>
                                 <div className="flex items-center text-[10px] font-black text-yellow-700 bg-yellow-100 border border-yellow-200 px-3 py-1.5 rounded-lg uppercase">
                                   <Star className="w-3.5 h-3.5 fill-yellow-700 mr-2" />
-                                  {device.rating} SCR
+                                  {device.rating}
                                 </div>
                               </div>
-                              <Button asChild variant="outline" className="w-full h-14 text-[10px] font-black uppercase tracking-widest border-2 rounded-2xl hover:bg-primary hover:text-white hover:border-primary transition-all">
-                                <a href={device.productUrl} target="_blank" rel="noopener noreferrer">
-                                  Full Portal <ExternalLink className="w-3.5 h-3.5 ml-2" />
-                                </a>
-                              </Button>
+                              <div className="grid grid-cols-2 gap-2">
+                                {device.purchaseLinks.slice(0, 2).map((link) => (
+                                  <Button key={link.provider} asChild variant="outline" className="h-10 text-[9px] font-black uppercase tracking-wider border-2 rounded-xl">
+                                    <a href={link.url} target="_blank" rel="noopener noreferrer">
+                                      {link.provider} <ExternalLink className="w-3 h-3 ml-1" />
+                                    </a>
+                                  </Button>
+                                ))}
+                              </div>
                             </div>
                           </div>
                         </th>
                       ))}
-                      {devices.length < 3 && (
-                        <th className="p-12 text-left min-w-[400px] align-top border-l-2 border-border bg-muted/2">
-                          <div className="h-full flex flex-col items-center justify-center border-4 border-dashed border-muted-foreground/10 rounded-[3rem] min-h-[350px] group hover:border-primary/20 transition-colors">
-                            <Button asChild variant="ghost" className="flex flex-col gap-6 h-auto py-20 hover:bg-primary/5 group/btn rounded-[3rem] w-full transition-all">
-                              <Link href="/">
-                                <div className="bg-primary/5 p-8 rounded-3xl group-hover/btn:bg-primary/10 group-hover/btn:scale-110 transition-all duration-300">
-                                  <Plus className="w-12 h-12 text-primary stroke-[3px]" />
-                                </div>
-                                <span className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground group-hover/btn:text-primary transition-colors">Inject Entry</span>
-                              </Link>
-                            </Button>
-                          </div>
-                        </th>
-                      )}
                     </tr>
                   </thead>
                   <tbody>
+                    <tr className="border-t-4 border-primary/20 bg-primary/2">
+                      <td className="p-10 font-black text-primary text-[10px] uppercase tracking-[0.4em] border-r-2 border-border">Market Portals</td>
+                      {devices.map(device => (
+                        <td key={`${device.id}-portals`} className="p-10">
+                          <div className="flex flex-wrap gap-2">
+                            {device.purchaseLinks.map((link) => (
+                              <Badge key={link.provider} variant="secondary" className="px-3 py-1 bg-white border-2 border-primary/10 rounded-lg">
+                                <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-[9px] font-black uppercase tracking-widest text-primary flex items-center">
+                                  {link.provider} <ExternalLink className="w-2.5 h-2.5 ml-1.5 opacity-50" />
+                                </a>
+                              </Badge>
+                            ))}
+                          </div>
+                        </td>
+                      ))}
+                    </tr>
                     {allSpecKeys.map((key) => (
                       <tr key={key} className="border-t-2 border-border hover:bg-muted/5 transition-colors group">
                         <td className="p-10 font-black text-muted-foreground text-[10px] uppercase tracking-[0.3em] border-r-2 border-border bg-muted/2 group-hover:text-primary transition-colors">
                           {key}
                         </td>
                         {devices.map(device => (
-                          <td key={`${device.id}-${key}`} className="p-10 text-sm font-black border-l-2 border-border first:border-l-0 text-foreground/80 uppercase leading-relaxed">
+                          <td key={`${device.id}-${key}`} className="p-10 text-sm font-black border-l-2 border-border text-foreground/80 uppercase leading-relaxed">
                             {device.specifications[key] || (
                               <div className="flex items-center gap-2 opacity-20 italic">
                                 <span className="w-4 h-0.5 bg-muted-foreground" />
@@ -156,26 +159,8 @@ export default function ComparisonPage() {
                             )}
                           </td>
                         ))}
-                        {devices.length < 3 && <td className="p-10 border-l-2 border-border bg-muted/2"></td>}
                       </tr>
                     ))}
-                    <tr className="border-t-4 border-primary/20 bg-primary/2">
-                      <td className="p-10 font-black text-primary text-[10px] uppercase tracking-[0.4em] border-r-2 border-border">Market Popularity</td>
-                      {devices.map(device => (
-                        <td key={`${device.id}-pop`} className="p-10">
-                          <div className="flex items-center gap-6">
-                            <div className="flex-1 bg-border/50 h-3 rounded-full overflow-hidden">
-                              <div 
-                                className="h-full bg-primary shadow-[0_0_20px_rgba(var(--primary),0.4)] transition-all duration-1000" 
-                                style={{ width: `${device.popularity}%` }}
-                              />
-                            </div>
-                            <span className="text-sm font-black text-primary uppercase tabular-nums">{device.popularity}%</span>
-                          </div>
-                        </td>
-                      ))}
-                      {devices.length < 3 && <td className="p-10 border-l-2 border-border bg-primary/2"></td>}
-                    </tr>
                   </tbody>
                 </table>
               </div>

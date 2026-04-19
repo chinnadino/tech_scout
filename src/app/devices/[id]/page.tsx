@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -12,15 +13,14 @@ import {
   ShieldCheck, 
   Truck,
   Cpu,
-  Zap,
   Layout,
-  HardDrive,
-  Info,
   Layers,
   Camera,
   Battery,
   Box,
-  Globe
+  Globe,
+  ShoppingCart,
+  ArrowRight
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -40,7 +40,6 @@ export default function DeviceDetailPage() {
     );
   }
 
-  // Categorization Logic
   const categories = [
     {
       title: 'Visual Architecture',
@@ -75,14 +74,12 @@ export default function DeviceDetailPage() {
   ];
 
   const getSpecValue = (key: string) => {
-    // Case insensitive search
     const foundKey = Object.keys(device.specifications).find(k => k.toLowerCase() === key.toLowerCase());
     return foundKey ? device.specifications[foundKey] : null;
   };
 
   return (
     <div className="min-h-screen bg-background pb-32">
-      {/* Precision Navigation */}
       <nav className="bg-card/80 backdrop-blur-md border-b-2 py-4 px-8 sticky top-0 z-50">
         <div className="max-w-[1400px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
@@ -115,11 +112,7 @@ export default function DeviceDetailPage() {
 
       <main className="max-w-[1400px] mx-auto px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          
-          {/* Main Technical Content */}
           <div className="lg:col-span-8 space-y-20">
-            
-            {/* Identity Header */}
             <div className="space-y-8">
               <div className="flex flex-wrap items-center gap-4">
                 <Badge className="bg-primary text-white px-4 py-1.5 text-[10px] uppercase font-black tracking-[0.2em] rounded-lg">
@@ -133,37 +126,31 @@ export default function DeviceDetailPage() {
                   Registry: {device.id}
                 </div>
               </div>
-              
               <div className="space-y-2">
                 <p className="text-sm font-black text-primary uppercase tracking-[0.4em]">{device.brand}</p>
                 <h2 className="text-8xl font-black tracking-tighter leading-[0.8] uppercase">{device.name}</h2>
               </div>
-
               <div className="flex items-baseline gap-6 border-l-8 border-primary pl-8 py-2">
                 <span className="text-6xl font-black tracking-tighter">₹{device.price.toLocaleString('en-IN')}</span>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground leading-none">Official MSRP</span>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-primary">In Indian Rupees</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground leading-none">Market MRP</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-primary">Indian Rupee (INR)</span>
                 </div>
               </div>
             </div>
 
-            {/* Categorized Specifications Grid */}
             <section className="space-y-12">
               <div className="flex items-center gap-4">
                 <Layers className="w-6 h-6 text-primary stroke-[3px]" />
                 <h3 className="text-2xl font-black tracking-tighter uppercase">Technical Datasheet</h3>
                 <div className="h-px flex-1 bg-border" />
               </div>
-
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {categories.map((cat) => {
                   const availableSpecs = cat.keys
                     .map(key => ({ key, value: getSpecValue(key) }))
                     .filter(spec => spec.value !== null);
-
                   if (availableSpecs.length === 0) return null;
-
                   return (
                     <div key={cat.title} className="bg-card rounded-[2rem] border-2 border-border p-8 shadow-sm hover:shadow-md transition-shadow">
                       <div className="flex items-center gap-4 mb-8">
@@ -184,37 +171,41 @@ export default function DeviceDetailPage() {
                   );
                 })}
               </div>
-
-              {/* Uncategorized Specs */}
-              <div className="bg-muted/10 rounded-[2rem] border-2 border-dashed border-border p-8">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-6 text-center">Extended Specifications</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                  {Object.entries(device.specifications).map(([key, value]) => {
-                    const isCategorized = categories.some(cat => cat.keys.some(k => k.toLowerCase() === key.toLowerCase()));
-                    if (isCategorized) return null;
-                    return (
-                      <div key={key} className="flex flex-col">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">{key}</span>
-                        <span className="text-xs font-black uppercase">{value}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
             </section>
           </div>
 
-          {/* Precision Action Sidebar */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-8">
             <div className="bg-card p-10 rounded-[3rem] border-4 border-primary/5 shadow-2xl space-y-12">
-              <div className="space-y-8">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 text-primary">
+                  <ShoppingCart className="w-5 h-5 stroke-[2.5px]" />
+                  <h4 className="text-xs font-black uppercase tracking-[0.2em]">Acquisition Portals</h4>
+                </div>
+                <div className="grid gap-3">
+                  {device.purchaseLinks.map((link) => (
+                    <Button 
+                      key={link.provider} 
+                      asChild 
+                      variant="outline" 
+                      className="w-full justify-between h-14 rounded-2xl border-2 font-black text-[10px] uppercase tracking-widest hover:bg-primary hover:text-white hover:border-primary transition-all group"
+                    >
+                      <a href={link.url} target="_blank" rel="noopener noreferrer">
+                        {link.provider} Portal
+                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-8 pt-8 border-t border-border">
                 <div className="flex items-center gap-6">
                   <div className="bg-primary/10 p-4 rounded-2xl">
                     <Truck className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Availability</p>
-                    <p className="font-black text-sm uppercase">Express Deployment</p>
+                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Market Presence</p>
+                    <p className="font-black text-sm uppercase">Active Distribution</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-6">
@@ -223,35 +214,15 @@ export default function DeviceDetailPage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Integrity</p>
-                    <p className="font-black text-sm uppercase">Verified Manufacturer Data</p>
+                    <p className="font-black text-sm uppercase">Verified OEM Data</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-6">
-                  <div className="bg-primary/10 p-4 rounded-2xl">
-                    <Info className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1.5">Matrix ID</p>
-                    <p className="font-mono text-xs font-bold uppercase">{device.id}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4 pt-8 border-t border-border">
-                <Button asChild size="lg" className="w-full font-black text-[10px] uppercase tracking-[0.2em] h-16 rounded-3xl shadow-xl shadow-primary/20">
-                  <a href={device.productUrl} target="_blank" rel="noopener noreferrer">
-                    Access Official Portal <ExternalLink className="w-4 h-4 ml-3" />
-                  </a>
-                </Button>
-                <Button size="lg" variant="outline" className="w-full font-black text-[10px] uppercase tracking-[0.2em] h-16 rounded-3xl border-2">
-                  Bookmark Entry
-                </Button>
               </div>
             </div>
 
             <div className="bg-primary/5 p-8 rounded-[2.5rem] border-2 border-primary/10 text-center">
               <div className="flex flex-col items-center gap-4">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Popularity Index</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Market Penetration</span>
                 <div className="flex items-center gap-4 w-full">
                    <div className="flex-1 bg-border h-2 rounded-full overflow-hidden">
                     <div 
@@ -264,7 +235,6 @@ export default function DeviceDetailPage() {
               </div>
             </div>
           </div>
-
         </div>
       </main>
     </div>

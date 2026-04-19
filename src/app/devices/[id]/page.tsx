@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -10,10 +9,12 @@ import { Badge } from '@/components/ui/badge';
 import { ChevronLeft, Star, ExternalLink, Share2, ShieldCheck, Truck, Sparkles, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { generateProductImage } from '@/ai/flows/generate-product-image';
+import { useToast } from '@/hooks/use-toast';
 
 export default function DeviceDetailPage() {
   const { id } = useParams();
   const router = useRouter();
+  const { toast } = useToast();
   const device = MOCK_DEVICES.find(d => d.id === id);
   const [aiImage, setAiImage] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
@@ -37,8 +38,17 @@ export default function DeviceDetailPage() {
         category: device.category
       });
       setAiImage(result.imageUrl);
-    } catch (err) {
+      toast({
+        title: "Success",
+        description: "AI visualization generated successfully.",
+      });
+    } catch (err: any) {
       console.error(err);
+      toast({
+        variant: "destructive",
+        title: "AI Generation Error",
+        description: err.message || "The AI image model is currently unavailable on your project's plan.",
+      });
     } finally {
       setGenerating(false);
     }

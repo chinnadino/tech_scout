@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A Genkit flow for generating realistic product visualizations.
@@ -37,13 +36,17 @@ const generateProductImageFlow = ai.defineFlow(
     The device should be centered on a clean, minimalist neutral background with professional lighting and soft shadows. 
     High detail, 8k resolution, premium look.`;
 
+    // Using gemini-2.5-flash-image as it often has better availability across tiers
     const { media } = await ai.generate({
-      model: 'googleai/imagen-4.0-fast-generate-001',
+      model: 'googleai/gemini-2.5-flash-image',
       prompt: prompt,
+      config: {
+        responseModalities: ['TEXT', 'IMAGE'],
+      },
     });
 
     if (!media || !media.url) {
-      throw new Error('Failed to generate image');
+      throw new Error('Image generation is currently restricted or unavailable for this project.');
     }
 
     return { imageUrl: media.url };

@@ -39,23 +39,32 @@ export type GenerateComparisonSummaryOutput = z.infer<
   typeof GenerateComparisonSummaryOutputSchema
 >;
 
-export async function generateComparisonSummary(
-  input: GenerateComparisonSummaryInput
-): Promise<GenerateComparisonSummaryOutput> {
-  return generateComparisonSummaryFlow(input);
-}
+// Internal schemas for the prompt to ensure robust structured output
+const PromptInputSchema = z.object({
+  devices: GenerateComparisonSummaryInputSchema,
+});
+
+const PromptOutputSchema = z.object({
+  summary: z.string().describe('The detailed comparison summary.'),
+});
 
 const prompt = ai.definePrompt({
   name: 'generateComparisonSummaryPrompt',
-  input: { schema: GenerateComparisonSummaryInputSchema },
-  output: { schema: GenerateComparisonSummaryOutputSchema },
-  prompt: `You are an expert electronics reviewer and comparison specialist.
+  input: { schema: PromptInputSchema },
+  output: { schema: PromptOutputSchema },
+  prompt: `You are an expert electronics reviewer and comparison specialist at TechScout.
 
-Your task is to analyze the provided device specifications and generate a concise, plain-language summary comparing them. Focus on the key differences, advantages of each device, and their ideal use cases. The summary should be easy to understand for a non-technical audience and help them quickly decide which device best suits their needs.
+Your task is to analyze the provided device specifications and generate a concise, plain-language summary comparing them. 
 
-Here are the devices to compare:
+Focus on:
+1. Key engineering differences (e.g., Display tech, PWM Dimming, TGP, NPU performance).
+2. Practical advantages of each device based on their specs.
+3. Ideal use cases for each (e.g., "Best for creative professionals", "Best for competitive gaming", "Best for power-efficient mobility").
 
-{{#each this}}
+The summary should be easy to understand but technically accurate. Use the Indian context where appropriate (e.g., pricing in INR).
+
+Devices to compare:
+{{#each devices}}
 Device Name: {{{name}}}
 Specifications:
 {{#each specifications}}
@@ -64,8 +73,14 @@ Specifications:
 
 {{/each}}
 
-Generate your comparison summary now, highlighting key differences, advantages, and ideal use cases for each device. Ensure the summary is clear, objective, and no longer than 300 words.`,
+Generate your comparison summary now, highlighting key differences, advantages, and ideal use cases for each device. Ensure the summary is clear, objective, and roughly 250-300 words.`,
 });
+
+export async function generateComparisonSummary(
+  input: GenerateComparisonSummaryInput
+): Promise<GenerateComparisonSummaryOutput> {
+  return generateComparisonSummaryFlow(input);
+}
 
 const generateComparisonSummaryFlow = ai.defineFlow(
   {
@@ -74,7 +89,10 @@ const generateComparisonSummaryFlow = ai.defineFlow(
     outputSchema: GenerateComparisonSummaryOutputSchema,
   },
   async (input) => {
-    const { output } = await prompt(input);
-    return output!;
+    const { output } = await prompt({ devices: input });
+    if (!output?.summary) {
+      throw new Error('AI failed to generate a summary.');
+    }
+    return output.summary;
   }
 );

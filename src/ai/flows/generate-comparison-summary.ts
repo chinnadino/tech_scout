@@ -1,8 +1,8 @@
 'use server';
 /**
- * @fileOverview A Genkit flow for generating a concise, plain-language summary comparing multiple electronic devices.
+ * @fileOverview A Genkit flow for generating a structured, high-impact technical comparison summary.
  *
- * - generateComparisonSummary - A function that handles the device comparison summary generation process.
+ * - generateComparisonSummary - A function that handles the structured device comparison process.
  * - GenerateComparisonSummaryInput - The input type for the generateComparisonSummary function.
  * - GenerateComparisonSummaryOutput - The return type for the generateComparisonSummary function.
  */
@@ -30,69 +30,48 @@ export type GenerateComparisonSummaryInput = z.infer<
   typeof GenerateComparisonSummaryInputSchema
 >;
 
-const GenerateComparisonSummaryOutputSchema = z
-  .string()
-  .describe(
-    'A concise, plain-language summary comparing the selected devices, highlighting key differences, advantages, and ideal use cases.'
-  );
-export type GenerateComparisonSummaryOutput = z.infer<
-  typeof GenerateComparisonSummaryOutputSchema
->;
-
-// Internal schemas for the prompt to ensure robust structured output
-const PromptInputSchema = z.object({
-  devices: GenerateComparisonSummaryInputSchema,
+const AnalysisSchema = z.object({
+  verdict: z.string().describe('A sharp, 1-sentence technical bottom-line.'),
+  differentiators: z.array(z.object({
+    name: z.string(),
+    killerFeature: z.string().describe('The single biggest engineering advantage.'),
+    bottleneck: z.string().describe('The primary technical trade-off or limitation.')
+  })),
+  recommendation: z.string().describe('A concise summary of who should buy which device.')
 });
 
-const PromptOutputSchema = z.object({
-  summary: z.string().describe('The detailed comparison summary.'),
-});
+export type GenerateComparisonSummaryOutput = z.infer<typeof AnalysisSchema>;
 
 const prompt = ai.definePrompt({
   name: 'generateComparisonSummaryPrompt',
-  input: { schema: PromptInputSchema },
-  output: { schema: PromptOutputSchema },
-  prompt: `You are an expert electronics reviewer and comparison specialist at TechScout.
+  input: { schema: z.object({ devices: GenerateComparisonSummaryInputSchema }) },
+  output: { schema: AnalysisSchema },
+  prompt: `You are the TechScout Lead Analyst. Analyze these devices and provide a high-density, "no-fluff" technical summary.
 
-Your task is to analyze the provided device specifications and generate a concise, plain-language summary comparing them. 
+Your response must be structured, objective, and focus on raw engineering metrics (PWM, TGP, NPU, Display Tech).
 
-Focus on:
-1. Key engineering differences (e.g., Display tech, PWM Dimming, TGP, NPU performance).
-2. Practical advantages of each device based on their specs.
-3. Ideal use cases for each (e.g., "Best for creative professionals", "Best for competitive gaming", "Best for power-efficient mobility").
-
-The summary should be easy to understand but technically accurate. Use the Indian context where appropriate (e.g., pricing in INR).
-
-Devices to compare:
+Devices to analyze:
 {{#each devices}}
-Device Name: {{{name}}}
-Specifications:
+ID: {{{name}}}
+Specs:
 {{#each specifications}}
-  - {{{@key}}}: {{{this}}}
+- {{{@key}}}: {{{this}}}
+{{/each}}
 {{/each}}
 
-{{/each}}
-
-Generate your comparison summary now, highlighting key differences, advantages, and ideal use cases for each device. Ensure the summary is clear, objective, and roughly 250-300 words.`,
+Task:
+1. Provide a one-sentence "Technical Verdict".
+2. For each device, identify its "Killer Feature" and its "Technical Bottleneck" based on the specs.
+3. Provide a final recommendation on use-case mapping.
+Keep it punchy and data-driven. Avoid marketing adjectives.`,
 });
 
 export async function generateComparisonSummary(
   input: GenerateComparisonSummaryInput
 ): Promise<GenerateComparisonSummaryOutput> {
-  return generateComparisonSummaryFlow(input);
-}
-
-const generateComparisonSummaryFlow = ai.defineFlow(
-  {
-    name: 'generateComparisonSummaryFlow',
-    inputSchema: GenerateComparisonSummaryInputSchema,
-    outputSchema: GenerateComparisonSummaryOutputSchema,
-  },
-  async (input) => {
-    const { output } = await prompt({ devices: input });
-    if (!output?.summary) {
-      throw new Error('AI failed to generate a summary.');
-    }
-    return output.summary;
+  const { output } = await prompt({ devices: input });
+  if (!output) {
+    throw new Error('AI failed to generate technical analysis.');
   }
-);
+  return output;
+}

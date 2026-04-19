@@ -6,7 +6,7 @@ import { DeviceCard } from '@/components/DeviceCard';
 import { ComparisonTray } from '@/components/ComparisonTray';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, SlidersHorizontal, Layers, X, Filter, Star, Smartphone, Laptop } from 'lucide-react';
+import { Search, SlidersHorizontal, Layers, X, Filter, Star, Smartphone, Laptop, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -24,6 +24,7 @@ import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import Link from 'next/link';
 
 export default function CatalogPage() {
   const [mounted, setMounted] = useState(false);
@@ -53,9 +54,12 @@ export default function CatalogPage() {
     return Math.max(...MOCK_DEVICES.map(d => d.price), 500000);
   }, []);
 
+  // Sync initial price range once mounted and data is available
   useEffect(() => {
-    setPriceRange([0, maxPriceInCatalog]);
-  }, [maxPriceInCatalog]);
+    if (mounted) {
+      setPriceRange([0, maxPriceInCatalog]);
+    }
+  }, [mounted, maxPriceInCatalog]);
 
   // Clear brands that don't belong to the new category when it changes
   useEffect(() => {
@@ -108,18 +112,25 @@ export default function CatalogPage() {
     <div className="min-h-screen bg-background pb-32">
       <header className="bg-card border-b-4 border-primary/10 pt-16 pb-12 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-10">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-10">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary">
                 <Layers className="w-8 h-8 stroke-[3px]" />
-                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Tech Intelligence</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Tech Intelligence Engine</span>
               </div>
               <h1 className="text-6xl font-black font-headline tracking-tighter text-foreground leading-[0.85]">
                 DEVICE<br/><span className="text-primary">SPECIFICATIONS</span>
               </h1>
               <p className="text-muted-foreground text-sm font-bold uppercase tracking-widest max-w-lg mt-4">
-                Raw technical data, benchmarks, and deep-dive comparisons.
+                Raw technical data, benchmarks, and deep-dive Indian market registry.
               </p>
+              <div className="pt-4">
+                <Button asChild variant="ghost" size="sm" className="rounded-full font-black text-[10px] uppercase tracking-widest border-2 px-6">
+                  <Link href="/docs">
+                    <BookOpen className="w-3.5 h-3.5 mr-2" /> Technical Manual
+                  </Link>
+                </Button>
+              </div>
             </div>
             
             <div className="flex flex-col gap-4 w-full md:w-96">
@@ -137,7 +148,7 @@ export default function CatalogPage() {
                   <SheetTrigger asChild>
                     <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold border-2 hover:bg-muted relative">
                       <SlidersHorizontal className="w-4 h-4 mr-2" /> 
-                      Filters
+                      Refine Search
                       {activeFilterCount > 0 && (
                         <span className="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center border-2 border-background">
                           {activeFilterCount}
@@ -148,21 +159,20 @@ export default function CatalogPage() {
                   <SheetContent className="w-full sm:max-w-md flex flex-col p-0">
                     <SheetHeader className="p-6 border-b">
                       <div className="flex items-center justify-between">
-                        <SheetTitle className="text-2xl font-black uppercase tracking-tighter">Refine Registry</SheetTitle>
+                        <SheetTitle className="text-2xl font-black uppercase tracking-tighter">Refine Matrix</SheetTitle>
                         <Button variant="ghost" size="sm" onClick={resetFilters} className="text-[10px] font-black uppercase tracking-widest">
-                          Reset All
+                          Reset Parameters
                         </Button>
                       </div>
                       <SheetDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                        Adjust parameters for targeted engineering comparison.
+                        Adjust filters for targeted technical comparison.
                       </SheetDescription>
                     </SheetHeader>
                     
                     <ScrollArea className="flex-1 px-6">
                       <div className="py-8 space-y-10">
-                        {/* 1. Category Selection */}
                         <div className="space-y-6">
-                          <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Data Registry Type</Label>
+                          <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">1. Choose Registry Type</Label>
                           <RadioGroup 
                             value={activeCategory} 
                             onValueChange={(v) => setActiveCategory(v as any)}
@@ -172,17 +182,17 @@ export default function CatalogPage() {
                               <RadioGroupItem value="All" id="all-type" className="peer sr-only" />
                               <Label
                                 htmlFor="all-type"
-                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer"
+                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
                               >
                                 <Layers className="mb-2 h-5 w-5" />
-                                <span className="text-[9px] font-black uppercase">All</span>
+                                <span className="text-[9px] font-black uppercase">Complete</span>
                               </Label>
                             </div>
                             <div>
                               <RadioGroupItem value="Smartphone" id="phone-type" className="peer sr-only" />
                               <Label
                                 htmlFor="phone-type"
-                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer"
+                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
                               >
                                 <Smartphone className="mb-2 h-5 w-5" />
                                 <span className="text-[9px] font-black uppercase">Mobiles</span>
@@ -192,7 +202,7 @@ export default function CatalogPage() {
                               <RadioGroupItem value="Laptop" id="laptop-type" className="peer sr-only" />
                               <Label
                                 htmlFor="laptop-type"
-                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer"
+                                className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
                               >
                                 <Laptop className="mb-2 h-5 w-5" />
                                 <span className="text-[9px] font-black uppercase">Laptops</span>
@@ -203,10 +213,9 @@ export default function CatalogPage() {
 
                         <Separator />
 
-                        {/* 2. Price Range */}
                         <div className="space-y-6">
                           <div className="flex items-center justify-between">
-                            <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Price Matrix (₹)</Label>
+                            <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">2. Price Matrix (₹)</Label>
                             <span className="text-xs font-black tabular-nums">
                               ₹{priceRange[0].toLocaleString()} - ₹{priceRange[1].toLocaleString()}
                             </span>
@@ -223,11 +232,10 @@ export default function CatalogPage() {
 
                         <Separator />
 
-                        {/* 3. Brands (Contextual) */}
                         <div className="space-y-6">
                           <div className="flex items-center justify-between">
-                            <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Brand Distribution</Label>
-                            <span className="text-[9px] font-bold text-muted-foreground uppercase">{allBrandsByCategory.length} Available</span>
+                            <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">3. Brand Distribution</Label>
+                            <span className="text-[9px] font-bold text-muted-foreground uppercase">{allBrandsByCategory.length} Relevant</span>
                           </div>
                           <div className="grid grid-cols-2 gap-4">
                             {allBrandsByCategory.map((brand) => (
@@ -256,9 +264,8 @@ export default function CatalogPage() {
 
                         <Separator />
 
-                        {/* 4. Rating */}
                         <div className="space-y-6">
-                          <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Minimum Engineering Score</Label>
+                          <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">4. Engineering Rating Score</Label>
                           <div className="flex gap-2">
                             {[0, 3, 4, 4.5, 4.8].map((rating) => (
                               <Button
@@ -282,8 +289,8 @@ export default function CatalogPage() {
 
                     <SheetFooter className="p-6 border-t bg-muted/20">
                       <SheetClose asChild>
-                        <Button className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-[10px] bg-primary hover:bg-primary/90">
-                          Apply Matrix Configuration
+                        <Button className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-[10px] bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20">
+                          Apply Registry Parameters
                         </Button>
                       </SheetClose>
                     </SheetFooter>
@@ -291,7 +298,7 @@ export default function CatalogPage() {
                 </Sheet>
 
                 <div className="bg-primary/5 px-4 flex items-center rounded-xl border-2 border-primary/20">
-                  <span className="text-xs font-black text-primary uppercase">{filteredDevices.length} ENTRIES</span>
+                  <span className="text-xs font-black text-primary uppercase">{filteredDevices.length} ENTRIES FOUND</span>
                 </div>
               </div>
             </div>
@@ -307,7 +314,7 @@ export default function CatalogPage() {
             className="bg-muted/50 p-1.5 rounded-2xl border-2 border-border/50"
           >
             <TabsList className="bg-transparent h-12 gap-1">
-              <TabsTrigger value="All" className="px-8 h-full text-[10px] uppercase tracking-[0.2em] font-black data-[state=active]:bg-primary data-[state=active]:text-white rounded-xl transition-all">All Specs</TabsTrigger>
+              <TabsTrigger value="All" className="px-8 h-full text-[10px] uppercase tracking-[0.2em] font-black data-[state=active]:bg-primary data-[state=active]:text-white rounded-xl transition-all">All Registry</TabsTrigger>
               <TabsTrigger value="Smartphone" className="px-8 h-full text-[10px] uppercase tracking-[0.2em] font-black data-[state=active]:bg-primary data-[state=active]:text-white rounded-xl transition-all">Smartphones</TabsTrigger>
               <TabsTrigger value="Laptop" className="px-8 h-full text-[10px] uppercase tracking-[0.2em] font-black data-[state=active]:bg-primary data-[state=active]:text-white rounded-xl transition-all">Laptops</TabsTrigger>
             </TabsList>
@@ -328,10 +335,10 @@ export default function CatalogPage() {
         ) : (
           <div className="flex flex-col items-center justify-center py-32 text-center bg-muted/20 rounded-[3rem] border-4 border-dashed border-border">
             <Filter className="w-16 h-16 text-muted-foreground/30 mb-6" />
-            <h3 className="text-2xl font-black mb-3 uppercase tracking-tighter">Registry Filter mismatch</h3>
-            <p className="text-muted-foreground font-medium uppercase text-xs tracking-widest">No entries meet the current technical parameters.</p>
+            <h3 className="text-2xl font-black mb-3 uppercase tracking-tighter">Matrix Mismatch</h3>
+            <p className="text-muted-foreground font-medium uppercase text-xs tracking-widest">No registry entries meet the current technical parameters.</p>
             <Button variant="link" className="mt-6 text-primary font-black uppercase tracking-widest" onClick={resetFilters}>
-              Clear Matrix Parameters
+              Reset Matrix Configuration
             </Button>
           </div>
         )}

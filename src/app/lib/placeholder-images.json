@@ -2,40 +2,100 @@
 {
   "placeholderImages": [
     {
-      "id": "mobile-1",
-      "description": "Premium Smartphone",
-      "imageUrl": "https://picsum.photos/seed/mobile1/600/800",
-      "imageHint": "smartphone mobile"
+      "id": "s24-ultra",
+      "description": "Samsung Galaxy S24 Ultra",
+      "imageUrl": "https://picsum.photos/seed/s24u/600/800",
+      "imageHint": "samsung smartphone"
     },
     {
-      "id": "mobile-2",
-      "description": "Flagship Phone",
-      "imageUrl": "https://picsum.photos/seed/mobile2/600/800",
+      "id": "iphone-15-pm",
+      "description": "iPhone 15 Pro Max",
+      "imageUrl": "https://picsum.photos/seed/ip15p/600/800",
       "imageHint": "iphone smartphone"
     },
     {
-      "id": "mobile-3",
-      "description": "Android Phone",
-      "imageUrl": "https://picsum.photos/seed/mobile3/600/800",
-      "imageHint": "android phone"
+      "id": "pixel-8-pro",
+      "description": "Google Pixel 8 Pro",
+      "imageUrl": "https://picsum.photos/seed/p8p/600/800",
+      "imageHint": "pixel smartphone"
     },
     {
-      "id": "laptop-1",
-      "description": "Professional Laptop",
-      "imageUrl": "https://picsum.photos/seed/laptop1/800/600",
-      "imageHint": "laptop computer"
+      "id": "oneplus-12",
+      "description": "OnePlus 12",
+      "imageUrl": "https://picsum.photos/seed/op12/600/800",
+      "imageHint": "oneplus phone"
     },
     {
-      "id": "laptop-2",
-      "description": "Gaming Laptop",
-      "imageUrl": "https://picsum.photos/seed/laptop2/800/600",
+      "id": "z-fold-6",
+      "description": "Samsung Galaxy Z Fold 6",
+      "imageUrl": "https://picsum.photos/seed/fold6/600/800",
+      "imageHint": "foldable smartphone"
+    },
+    {
+      "id": "iphone-15",
+      "description": "iPhone 15",
+      "imageUrl": "https://picsum.photos/seed/ip15/600/800",
+      "imageHint": "iphone 15"
+    },
+    {
+      "id": "xiaomi-14-u",
+      "description": "Xiaomi 14 Ultra",
+      "imageUrl": "https://picsum.photos/seed/xi14/600/800",
+      "imageHint": "xiaomi smartphone"
+    },
+    {
+      "id": "nothing-2",
+      "description": "Nothing Phone (2)",
+      "imageUrl": "https://picsum.photos/seed/np2/600/800",
+      "imageHint": "nothing phone"
+    },
+    {
+      "id": "mbp-14",
+      "description": "MacBook Pro 14 M3",
+      "imageUrl": "https://picsum.photos/seed/mbp14/800/600",
+      "imageHint": "macbook pro"
+    },
+    {
+      "id": "mba-13",
+      "description": "MacBook Air 13 M3",
+      "imageUrl": "https://picsum.photos/seed/mba13/800/600",
+      "imageHint": "macbook air"
+    },
+    {
+      "id": "xps-13",
+      "description": "Dell XPS 13",
+      "imageUrl": "https://picsum.photos/seed/xps13/800/600",
+      "imageHint": "dell laptop"
+    },
+    {
+      "id": "g14",
+      "description": "ROG Zephyrus G14",
+      "imageUrl": "https://picsum.photos/seed/g14/800/600",
       "imageHint": "gaming laptop"
     },
     {
-      "id": "laptop-3",
-      "description": "Ultrabook",
-      "imageUrl": "https://picsum.photos/seed/laptop3/800/600",
-      "imageHint": "ultrabook laptop"
+      "id": "spectre",
+      "description": "HP Spectre x360",
+      "imageUrl": "https://picsum.photos/seed/hp-spec/800/600",
+      "imageHint": "hp laptop"
+    },
+    {
+      "id": "yoga",
+      "description": "Lenovo Yoga Slim 7",
+      "imageUrl": "https://picsum.photos/seed/yoga/800/600",
+      "imageHint": "lenovo laptop"
+    },
+    {
+      "id": "zenbook",
+      "description": "ASUS Zenbook 14",
+      "imageUrl": "https://picsum.photos/seed/zen/800/600",
+      "imageHint": "asus laptop"
+    },
+    {
+      "id": "surface",
+      "description": "Surface Laptop 7",
+      "imageUrl": "https://picsum.photos/seed/surf/800/600",
+      "imageHint": "surface laptop"
     }
   ]
 }

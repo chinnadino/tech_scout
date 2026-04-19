@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { MOCK_DEVICES } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { ChevronLeft, Star, ShoppingCart, Share2, ShieldCheck, Truck } from 'lucide-react';
 import Link from 'next/link';
 
@@ -43,7 +42,7 @@ export default function DeviceDetailPage() {
 
       <main className="max-w-7xl mx-auto px-6 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-          {/* Image Gallery Mockup */}
+          {/* Image Gallery */}
           <div className="space-y-4">
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-white border ring-1 ring-border shadow-sm">
               <Image 
@@ -51,7 +50,7 @@ export default function DeviceDetailPage() {
                 alt={device.name} 
                 fill 
                 className="object-contain p-8"
-                data-ai-hint={`${device.category.toLowerCase()} front`}
+                data-ai-hint={device.imageHint}
               />
             </div>
             <div className="grid grid-cols-4 gap-4">
@@ -59,10 +58,10 @@ export default function DeviceDetailPage() {
                 <div key={i} className={`relative aspect-square rounded-lg border overflow-hidden cursor-pointer hover:border-primary transition-colors ${i === 0 ? 'border-primary' : ''}`}>
                    <Image 
                     src={device.imageUrl} 
-                    alt={`${device.name} ${i}`} 
+                    alt={`${device.name} angle ${i}`} 
                     fill 
                     className="object-contain p-2 opacity-70"
-                    data-ai-hint={`${device.brand.toLowerCase()} angle`}
+                    data-ai-hint={device.imageHint}
                   />
                 </div>
               ))}
@@ -80,11 +79,11 @@ export default function DeviceDetailPage() {
             </div>
 
             <h2 className="text-4xl font-headline font-bold mb-2">{device.name}</h2>
-            <p className="text-xl text-primary font-bold mb-6">₹{device.price.toLocaleString('en-IN')}</p>
+            <p className="text-2xl text-foreground font-bold mb-6">₹{device.price.toLocaleString('en-IN')}</p>
             
             <p className="text-muted-foreground mb-8 leading-relaxed">
               Experience the pinnacle of {device.category.toLowerCase()} technology with the {device.name}. 
-              Featuring industry-leading performance and a stunning design tailored for your professional and personal lifestyle.
+              Featuring industry-leading performance and a stunning design tailored for your lifestyle.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
@@ -99,14 +98,14 @@ export default function DeviceDetailPage() {
                 <ShieldCheck className="w-5 h-5 text-primary" />
                 <div>
                   <p className="text-xs font-bold uppercase text-muted-foreground">Warranty</p>
-                  <p className="text-sm font-medium">2 Year Full Protection</p>
+                  <p className="text-sm font-medium">2 Year Protection</p>
                 </div>
               </div>
             </div>
 
             <div className="flex gap-4 mt-auto">
-              <Button size="lg" className="flex-1 bg-primary hover:bg-primary/90 h-12">
-                <ShoppingCart className="w-5 h-5 mr-2" /> Add to Cart
+              <Button size="lg" className="flex-1 bg-primary hover:bg-primary/90 h-12 text-white">
+                <ShoppingCart className="w-5 h-5 mr-2" /> Buy Now
               </Button>
               <Button size="lg" variant="outline" className="h-12 w-12 p-0">
                 <Share2 className="w-5 h-5" />

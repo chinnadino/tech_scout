@@ -24,7 +24,7 @@ export function DeviceCard({ device, isSelectedForComparison, onToggleComparison
           alt={device.name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
-          data-ai-hint={`${device.category.toLowerCase()} tech`}
+          data-ai-hint={device.imageHint}
         />
         <div className="absolute top-2 left-2 flex gap-2">
           <Badge variant="secondary" className="bg-background/80 backdrop-blur-md">
@@ -51,8 +51,8 @@ export function DeviceCard({ device, isSelectedForComparison, onToggleComparison
 
       <CardContent className="p-4 flex-grow">
         <div className="flex items-baseline gap-1 mt-1">
-          <span className="text-xl font-bold">₹{device.price.toLocaleString('en-IN')}</span>
-          <span className="text-xs text-muted-foreground">MSRP</span>
+          <span className="text-xl font-bold text-foreground">₹{device.price.toLocaleString('en-IN')}</span>
+          <span className="text-[10px] text-muted-foreground ml-1 uppercase font-bold tracking-tighter">MSRP</span>
         </div>
         
         <div className="mt-4 space-y-2">

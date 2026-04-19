@@ -34,7 +34,7 @@ export default function ComparisonPage() {
                 <Database className="w-6 h-6 text-primary stroke-[3px]" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] font-black uppercase tracking-[0.5em] text-primary leading-none">SpecSentinel Engine</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.5em] text-primary leading-none">TechScout Engine</span>
                 <h1 className="text-3xl font-black tracking-tighter uppercase">Comparison Matrix</h1>
               </div>
             </div>

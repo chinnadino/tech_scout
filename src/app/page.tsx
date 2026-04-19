@@ -116,7 +116,7 @@ export default function CatalogPage() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary">
                 <Layers className="w-8 h-8 stroke-[3px]" />
-                <span className="text-[10px] font-black uppercase tracking-[0.4em]">SpecSentinel Engine</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.4em]">TechScout Engine</span>
               </div>
               <h1 className="text-6xl font-black font-headline tracking-tighter text-foreground leading-[0.85]">
                 TECHNICAL<br/><span className="text-primary">CATALOG</span>
@@ -130,7 +130,7 @@ export default function CatalogPage() {
               <div className="relative group">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground transition-colors group-focus-within:text-primary stroke-[3px]" />
                 <Input 
-                  placeholder="Search SpecSentinel catalog..." 
+                  placeholder="Search TechScout catalog..." 
                   className="pl-12 h-14 bg-muted/30 border-2 border-transparent focus-visible:border-primary focus-visible:ring-0 rounded-2xl font-bold transition-all shadow-inner"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}

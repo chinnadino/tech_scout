@@ -100,7 +100,7 @@ export default function DeviceDetailPage() {
             </Button>
             <div className="hidden sm:block h-8 w-px bg-border" />
             <div className="flex flex-col">
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary leading-none">SpecSentinel Registry</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary leading-none">TechScout Registry</span>
               <h1 className="text-xl font-black tracking-tighter uppercase">{device.name}</h1>
             </div>
           </div>

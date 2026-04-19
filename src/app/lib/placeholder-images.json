@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "mobile-1",
+      "description": "Premium Smartphone",
+      "imageUrl": "https://picsum.photos/seed/mobile1/600/800",
+      "imageHint": "smartphone mobile"
+    },
+    {
+      "id": "mobile-2",
+      "description": "Flagship Phone",
+      "imageUrl": "https://picsum.photos/seed/mobile2/600/800",
+      "imageHint": "iphone smartphone"
+    },
+    {
+      "id": "mobile-3",
+      "description": "Android Phone",
+      "imageUrl": "https://picsum.photos/seed/mobile3/600/800",
+      "imageHint": "android phone"
+    },
+    {
+      "id": "laptop-1",
+      "description": "Professional Laptop",
+      "imageUrl": "https://picsum.photos/seed/laptop1/800/600",
+      "imageHint": "laptop computer"
+    },
+    {
+      "id": "laptop-2",
+      "description": "Gaming Laptop",
+      "imageUrl": "https://picsum.photos/seed/laptop2/800/600",
+      "imageHint": "gaming laptop"
+    },
+    {
+      "id": "laptop-3",
+      "description": "Ultrabook",
+      "imageUrl": "https://picsum.photos/seed/laptop3/800/600",
+      "imageHint": "ultrabook laptop"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { MOCK_DEVICES, type Device } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { ComparisonSummary } from '@/components/ComparisonSummary';
 import { ChevronLeft, Plus, X, ArrowRightLeft, Star, ExternalLink, Database, Search, ShoppingCart } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
 export default function ComparisonPage() {

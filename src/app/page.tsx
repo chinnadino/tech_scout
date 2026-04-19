@@ -6,7 +6,7 @@ import { DeviceCard } from '@/components/DeviceCard';
 import { ComparisonTray } from '@/components/ComparisonTray';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, SlidersHorizontal, Layers, X, Filter, Star, Smartphone, Laptop, BookOpen } from 'lucide-react';
+import { Search, SlidersHorizontal, Layers, X, Filter, Star, Smartphone, Laptop } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -124,13 +124,6 @@ export default function CatalogPage() {
               <p className="text-muted-foreground text-sm font-bold uppercase tracking-widest max-w-lg mt-4">
                 Raw technical data, benchmarks, and deep-dive Indian market registry.
               </p>
-              <div className="pt-4">
-                <Button asChild variant="ghost" size="sm" className="rounded-full font-black text-[10px] uppercase tracking-widest border-2 px-6">
-                  <Link href="/docs">
-                    <BookOpen className="w-3.5 h-3.5 mr-2" /> Technical Manual
-                  </Link>
-                </Button>
-              </div>
             </div>
             
             <div className="flex flex-col gap-4 w-full md:w-96">

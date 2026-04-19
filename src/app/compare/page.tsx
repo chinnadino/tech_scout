@@ -4,7 +4,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { MOCK_DEVICES, type Device } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { ComparisonSummary } from '@/components/ComparisonSummary';
-import { ChevronLeft, Plus, X, ArrowRightLeft, Star, ExternalLink, Database, Search, ShoppingCart, BookOpen } from 'lucide-react';
+import { ChevronLeft, X, ArrowRightLeft, Star, ExternalLink, Database, Search } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
@@ -40,9 +40,6 @@ export default function ComparisonPage() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Button asChild variant="ghost" size="lg" className="font-black rounded-full border-2 text-[10px] uppercase tracking-widest px-8 hidden sm:flex">
-              <Link href="/docs"><BookOpen className="w-4 h-4 mr-2" /> Technical Manual</Link>
-            </Button>
             <div className="hidden md:flex flex-col text-right">
               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Entries Active</span>
               <span className="text-lg font-black text-primary">{devices.length} / 3</span>

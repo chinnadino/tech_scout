@@ -22,8 +22,8 @@ import {
   ShoppingCart,
   ArrowRight,
   HardDrive,
-  CpuIcon,
-  Monitor
+  Monitor,
+  CpuIcon
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -47,17 +47,17 @@ export default function DeviceDetailPage() {
     {
       title: 'Visual Architecture',
       icon: Layout,
-      keys: ['Display', 'Display Type', 'Display Size', 'Resolution', 'Refresh Rate', 'Brightness', 'Contrast Ratio', 'Color Gamut', 'Response Time', 'G-SYNC', 'FreeSync', 'Sync', 'HDR', 'PPI', 'Protection', 'Main Display', 'Cover Display', 'Dual Display', 'PWM Dimming']
+      keys: ['Display', 'Display Type', 'Display Size', 'Main Display', 'Cover Display', 'Cover Screen', 'Resolution', 'Refresh Rate', 'Brightness', 'Contrast Ratio', 'Color Gamut', 'Response Time', 'Sync', 'HDR', 'PPI', 'Protection', 'PWM Dimming']
     },
     {
       title: 'Computation Engine',
       icon: Cpu,
-      keys: ['Processor', 'Architecture', 'Chipset', 'CPU', 'CPU Cores', 'L3 Cache', 'Max Turbo', 'GPU', 'Graphics', 'TGP', 'VRAM', 'RAM', 'Memory', 'Memory Bandwidth', 'Storage', 'Neural Engine', 'NPU', 'AI Engine', 'AI NPU']
+      keys: ['Processor', 'Architecture', 'Chipset', 'CPU', 'CPU Cores', 'Max Turbo', 'GPU', 'Graphics', 'TGP', 'Total TDP', 'VRAM', 'RAM', 'Memory', 'Memory Bandwidth', 'Storage', 'Neural Engine', 'NPU', 'AI NPU', 'AI TOPS', 'AI Chip']
     },
     {
       title: 'Optics System',
       icon: Camera,
-      keys: ['Main Camera', 'Selfie Camera', 'Camera', 'Optics', 'Camera Optics', 'Sensor', 'Video Recording', 'Video Features', 'Lenses', 'Microphones']
+      keys: ['Main Camera', 'Selfie Camera', 'Camera', 'Optics', 'Camera Optics', 'Sensor', 'Video Recording', 'Video', 'Video Features', 'Lenses', 'Microphones']
     },
     {
       title: 'Power & Energy',
@@ -67,12 +67,12 @@ export default function DeviceDetailPage() {
     {
       title: 'Physical Matrix',
       icon: Box,
-      keys: ['Build', 'Build Material', 'Dimensions', 'Weight', 'Water Resistance', 'IP Rating', 'Thickness', 'Form Factor', 'Thermal System', 'Thermal', 'Cooling']
+      keys: ['Build', 'Build Material', 'Dimensions', 'Weight', 'Water Resistance', 'IP Rating', 'Thickness', 'Form Factor', 'Thermal System', 'Thermal', 'Cooling', 'Vapor Chamber']
     },
     {
       title: 'Engineering & Peripherals',
       icon: CpuIcon,
-      keys: ['Keyboard', 'Trackpad', 'Webcam', 'Audio', 'Security', 'Security Features', 'S-Pen Support', 'Glyph Interface', 'Unique Feature', 'Features']
+      keys: ['Keyboard', 'Trackpad', 'Webcam', 'Audio', 'Security', 'Security Features', 'S-Pen Support', 'Glyph Interface', 'Unique Feature', 'Features', 'Dynamic Island', 'Stylus', 'Controls', 'Smart Feature']
     },
     {
       title: 'Connectivity & OS',

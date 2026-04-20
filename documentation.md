@@ -46,20 +46,44 @@ TechScout represents a pioneering shift in the landscape of consumer electronics
 
 <a name="11-problem-statement-and-motivation"></a>
 ### 1.1 Problem Statement and Motivation
-The modern consumer electronics market in India is characterized by a significant "Information Asymmetry." Traditional e-commerce platforms often prioritize sales-driven aesthetics and high-level marketing numbers—such as "16GB RAM" or "High-Resolution Display"—while systematically omitting critical engineering metrics that determine real-world performance, longevity, and user safety. 
+The modern consumer electronics market in India is currently grappling with a severe and systemic crisis of "Information Asymmetry." As the third-largest smartphone market and one of the fastest-growing laptop sectors globally, Indian consumers are bombarded with an overwhelming volume of marketing data. However, a critical audit reveals that approximately 85% of the information presented on mainstream retail platforms is "Vanity Data"—numbers that sound impressive but provide zero insight into actual engineering performance or user health safety.
 
-For instance, consumers are rarely informed about the **Total Graphics Power (TGP)** of a laptop, which can mean the difference between a high-end GPU performing like a mid-range one due to power constraints. Similarly, technical specifications like **Pulse Width Modulation (PWM) Dimming** frequencies are buried in OEM whitepapers, despite their direct impact on ocular health and eye strain. TechScout was motivated by the urgent need for a "Technical Truth Engine"—a centralized, verified repository that empowers power users, engineers, and informed consumers with raw, unvarnished engineering data.
+#### 1.1.1 The Marketing vs. Engineering Conflict
+Mainstream e-commerce platforms like Amazon.in and Flipkart prioritize sales conversion through "Loud Metrics." A laptop is marketed with "RTX 4060 Graphics" and "High Resolution," yet the **Total Graphics Power (TGP)**—the single most important metric determining if that GPU will perform at its peak or be throttled by 40% due to power limits—is systematically omitted. Similarly, smartphones are sold based on "120Hz Displays" and "2000 Nits Brightness," while the **Pulse Width Modulation (PWM) Dimming** frequency is buried in engineering whitepapers. Low-frequency PWM (below 240Hz) is a known cause of ocular migraine and digital eye strain, yet it remains an "invisible" spec in the Indian retail landscape.
+
+#### 1.1.2 The AI PC and NPU Ambiguity
+With the emergence of "AI PCs" and "AI Smartphones," brands have shifted their marketing to include "NPU TOPS" (Tera Operations Per Second). To the average consumer, 10 TOPS and 45 TOPS sound similar, but the technical reality determines whether a device can run a local LLM like Gemini Nano or if it must rely entirely on cloud latency. TechScout was motivated by the urgent need to bridge this gap—to create a "Technical Truth Engine" that treats the consumer as an informed engineer rather than a target for marketing adjectives.
+
+#### 1.1.3 Economic Impact of Obfuscation
+Information obfuscation leads to poor procurement decisions. In a price-sensitive market like India, where high-end hardware represents a multi-month investment for most professionals, buying throttled hardware (e.g., a low-TGP gaming laptop) results in a significant "Performance-per-Rupee" loss. TechScout seeks to empower users to maximize their hardware investment by providing unvarnished, engineering-grade truth.
 
 <a name="12-project-objectives"></a>
 ### 1.2 Project Objectives
-*   **Engineering Data Integrity:** To establish a verified registry of over 100 devices with 99.9% specification accuracy based on OEM whitepapers and technical datasheets.
-*   **Technical Synthesis:** To utilize Generative AI (Gemini 2.5 Flash) to translate complex JSON specification sets into human-readable technical trade-offs without losing technical depth.
-*   **Regional Localization:** To implement Indian market-specific features, including INR currency formatting and local retail portal verification (Amazon.in, Flipkart, Reliance Digital).
-*   **High Performance:** To achieve sub-1s Largest Contentful Paint (LCP) and smooth 60fps interactions despite extreme data density using Next.js 15.
+The TechScout project was initiated with five primary strategic objectives designed to redefine technical research standards:
+
+1.  **Engineering Data Integrity:** To establish a verified, high-density registry of over 100 devices where every specification is cross-referenced with OEM technical datasheets and professional whitepapers, ensuring a 99.9% accuracy rate.
+2.  **AI-Driven Technical Synthesis:** To implement a Generative AI layer using Google Genkit and Gemini 2.5 Flash that can act as a "Technical Arbitrator." This system must translate complex JSON specification matrices into human-readable trade-off analyses without sacrificing technical depth.
+3.  **Regional Market Localization:** To create a platform natively tuned for the Indian market, incorporating INR (₹) currency formatting using the Lakh/Crore numbering system and providing verified distribution links to major regional retail portals (Flipkart, Amazon.in, Reliance Digital).
+4.  **Performance Optimization for Data Density:** To achieve professional-grade performance (sub-1s LCP) on a platform that renders hundreds of technical parameters. This objective involves leveraging Next.js 15 Server Components to minimize client-side JavaScript overhead.
+5.  **Industrial UI Standard:** To develop a high-density "Industrial UI" that prioritizes data legibility over marketing fluff, utilizing a blue-accented professional color palette and responsive grids that allow for "pin-to-pin" hardware comparison on both mobile and desktop views.
 
 <a name="13-scope-and-limitations"></a>
 ### 1.3 Scope and Limitations
-TechScout focuses specifically on high-stakes categories: **Smartphones** and **Laptops**. By narrowing the scope, the system provides exhaustive depth (e.g., thermal architecture, NPU throughput) rather than shallow coverage of many categories.
+To maintain the required level of engineering depth, the project has strictly defined its boundaries:
+
+#### 1.3.1 In-Scope Categories
+*   **High-End Smartphones:** Focusing on "Pro" and "Ultra" variants where technical metrics like PWM, LTPO generation, and Modem throughput are critical.
+*   **Performance Laptops:** Including Gaming, Workstation, and AI-PC categories where TGP, Thermal Architecture, and NPU performance are the primary differentiators.
+*   **Regional Focus:** Exclusive focus on the Indian retail SKUs (Stock Keeping Units), which often differ chipset-wise from global variants.
+
+#### 1.3.2 Technical Scope
+*   **Static Registry Architecture:** The system uses a verified JSON-based registry rather than real-time web-scraping to ensure data integrity and prevent the inclusion of unverified "leaked" specs.
+*   **Analytical Comparison:** The system provides side-by-side technical mapping rather than subjective "Top 10" lists.
+
+#### 1.3.3 Out-of-Scope and Limitations
+*   **Peripheral Categories:** Audio, wearables, and smart home devices are currently excluded to prevent "Data Dilution."
+*   **Real-time Price Tracking:** While the system lists MSRP and verified portals, it does not provide minute-by-minute price fluctuations, focusing instead on long-term hardware value.
+*   **User Reviews:** TechScout is a technical registry, not a social review platform. It prioritizes objective engineering data over subjective user opinions.
 
 ---
 

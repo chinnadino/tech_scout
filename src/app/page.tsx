@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { MOCK_DEVICES, type DeviceCategory, type Device } from '@/lib/data';
 import { DeviceCard } from '@/components/DeviceCard';
 import { ComparisonTray } from '@/components/ComparisonTray';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Search, SlidersHorizontal, Layers, X, Filter, Star, Smartphone, Laptop } from 'lucide-react';
+import { Search, SlidersHorizontal, Layers, Filter, Star, Smartphone, Laptop, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -24,13 +24,17 @@ import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import Link from 'next/link';
+import { Badge } from "@/components/ui/badge";
+import { useRouter } from 'next/navigation';
 
 export default function CatalogPage() {
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const [activeCategory, setActiveCategory] = useState<DeviceCategory | 'All'>('All');
   const [selectedDevices, setSelectedDevices] = useState<Device[]>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
   
   // Advanced Filter State
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
@@ -39,6 +43,17 @@ export default function CatalogPage() {
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  // Handle outside click to close suggestions
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const allBrandsByCategory = useMemo(() => {
@@ -54,20 +69,26 @@ export default function CatalogPage() {
     return Math.max(...MOCK_DEVICES.map(d => d.price), 500000);
   }, []);
 
-  // Sync initial price range once mounted and data is available
   useEffect(() => {
     if (mounted) {
       setPriceRange([0, maxPriceInCatalog]);
     }
   }, [mounted, maxPriceInCatalog]);
 
-  // Clear brands that don't belong to the new category when it changes
   useEffect(() => {
     if (activeCategory !== 'All') {
       const validBrands = new Set(MOCK_DEVICES.filter(d => d.category === activeCategory).map(d => d.brand));
       setSelectedBrands(prev => prev.filter(brand => validBrands.has(brand)));
     }
   }, [activeCategory]);
+
+  const searchSuggestions = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    return MOCK_DEVICES.filter(device => 
+      device.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      device.brand.toLowerCase().includes(searchQuery.toLowerCase())
+    ).slice(0, 6);
+  }, [searchQuery]);
 
   const filteredDevices = useMemo(() => {
     return MOCK_DEVICES.filter(device => {
@@ -126,15 +147,58 @@ export default function CatalogPage() {
               </p>
             </div>
             
-            <div className="flex flex-col gap-4 w-full md:w-96">
+            <div className="flex flex-col gap-4 w-full md:w-96" ref={containerRef}>
               <div className="relative group">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground transition-colors group-focus-within:text-primary stroke-[3px]" />
                 <Input 
                   placeholder="Search TechScout catalog..." 
                   className="pl-12 h-14 bg-muted/30 border-2 border-transparent focus-visible:border-primary focus-visible:ring-0 rounded-2xl font-bold transition-all shadow-inner"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setShowSuggestions(true);
+                  }}
+                  onFocus={() => setShowSuggestions(true)}
                 />
+                
+                {/* Search Suggestions Dropdown */}
+                {showSuggestions && searchSuggestions.length > 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-card border-2 border-primary/20 rounded-2xl shadow-2xl z-[60] overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+                    <ScrollArea className="max-h-[360px]">
+                      <div className="p-2 space-y-1">
+                        <div className="px-4 py-2 text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground bg-muted/20 rounded-lg mb-1">
+                          Registry Matches
+                        </div>
+                        {searchSuggestions.map((device) => (
+                          <button
+                            key={device.id}
+                            className="w-full flex items-center justify-between p-4 hover:bg-primary/5 rounded-xl transition-colors group/item text-left border-2 border-transparent hover:border-primary/10"
+                            onClick={() => {
+                              router.push(`/devices/${device.id}`);
+                              setShowSuggestions(false);
+                            }}
+                          >
+                            <div className="flex flex-col">
+                              <span className="text-[10px] font-black uppercase tracking-widest text-primary leading-none mb-1">{device.brand}</span>
+                              <span className="text-sm font-black uppercase tracking-tight">{device.name}</span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <Badge variant="secondary" className="text-[9px] font-black uppercase px-2 py-0.5 rounded-md">
+                                {device.category}
+                              </Badge>
+                              <ChevronRight className="w-4 h-4 text-muted-foreground group-hover/item:text-primary transition-transform group-hover/item:translate-x-1" />
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </ScrollArea>
+                    <div className="bg-muted/30 p-3 text-center border-t border-border">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                        Press Enter for full results view
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
               <div className="flex gap-2">
                 <Sheet>

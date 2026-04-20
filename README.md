@@ -37,13 +37,41 @@ To debug AI flows and view traces:
 npm run genkit:dev
 ```
 
+## 🌐 Deployment (Vercel)
+
+Deploying TechScout to Vercel is highly efficient for Next.js 15 applications.
+
+### 1. Push to GitHub
+Initialize a git repository and push your code to GitHub:
+```bash
+git init
+git add .
+git commit -m "initial commit"
+# Create a repository on GitHub and link it
+git remote add origin <your-github-repo-url>
+git push -u origin main
+```
+
+### 2. Connect to Vercel
+1. Log in to [Vercel](https://vercel.com/).
+2. Click **"Add New"** > **"Project"**.
+3. Import your GitHub repository.
+
+### 3. Configure Environment Variables
+In the Vercel deployment settings, add your API key:
+- **Key**: `GOOGLE_GENAI_API_KEY`
+- **Value**: `your_actual_api_key_here`
+
+### 4. Deploy
+Click **"Deploy"**. Vercel will automatically detect the Next.js 15 configuration and build the application.
+
 ## 🛠 Technical Stack
 - **Framework**: Next.js 15 (App Router)
 - **AI Orchestration**: Google Genkit
 - **LLM**: Gemini 2.5 Flash
 - **Styling**: Tailwind CSS & ShadCN UI
 - **Language**: TypeScript
-- **Deployment**: Firebase App Hosting
+- **Deployment**: Vercel / Firebase App Hosting
 
 ## 📖 Project Documentation
 For a deep dive into the system architecture, market analysis, and testing protocols, refer to the exhaustive [documentation.md](./documentation.md) file. This document serves as a full technical thesis for the project.

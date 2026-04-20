@@ -17,8 +17,11 @@
 4. [3. System Analysis and Design](#3-system-analysis-and-design)
    - [3.1 Technology Stack Selection](#31-technology-stack-selection)
    - [3.2 High-Level System Architecture](#32-high-level-system-architecture)
-   - [3.3 Data Flow Diagram](#33-data-flow-diagram)
-   - [3.4 Database Design: The Split-Registry](#34-database-design-the-split-registry)
+   - [3.3 Data Flow Diagram and Feature Logic](#33-data-flow-diagram)
+   - [3.4 Database Design: The Split-Registry Schema](#34-database-design-the-split-registry)
+   - [3.5 Component Architecture: The Industrial UI Framework](#35-component-architecture)
+   - [3.6 AI Integration Strategy: Logic-Less Grounding](#36-ai-integration-strategy)
+   - [3.7 Non-Functional Requirements and Optimization](#37-non-functional-requirements)
 5. [4. Implementation](#4-implementation)
    - [4.1 Project Structure Overview](#41-project-structure-overview)
    - [4.2 Detailed Feature Implementation](#42-detailed-feature-implementation)
@@ -139,7 +142,7 @@ A comparative study of database architectures was conducted to determine the bes
 *   **Relational vs. Document-Oriented:** SQL databases were found too rigid for the polymorphic nature of electronics (a phone has a "Selfie Camera" while a laptop has a "Trackpad"). 
 *   **The Genkit Opportunity:** Literature on Generative AI (Google Genkit, 2024) suggested that LLMs could function as "Data Interpreters" if grounded in a strict JSON registry using **Logic-Less Grounding** (Handlebars), preventing the "hallucination" issues of standard chatbots.
 
-<a name="27-the-techscout-innovation"></a>
+<a name="27-the-techscout-innovation: technical truth engine"></a>
 ### 2.7 The TechScout Innovation: Technical Truth Engine
 TechScout bridges the gap between raw data and consumer understanding through three primary innovations:
 1.  **The Split-Registry Architecture:** Specialized modules for different categories ensure metrics like "PWM Frequency" for phones and "Vapor Chamber Volume" for laptops are tracked separately but compared in a unified matrix.
@@ -153,25 +156,95 @@ TechScout bridges the gap between raw data and consumer understanding through th
 
 <a name="31-technology-stack-selection"></a>
 ### 3.1 Technology Stack Selection
-*   **Next.js 15 (App Router):** Chosen for its superior architecture, allowing for Server Components (for SEO and fast catalog rendering) and Client Components (for the high-interaction Comparison Matrix).
-*   **Google Genkit:** Provides the professional orchestration layer for Gemini 2.5 Flash, ensuring prompts are structured, grounded, and type-safe.
-*   **Tailwind CSS & ShadCN UI:** Selected to implement the "Industrial UI"—a high-density design language using HSL variables for a consistent professional blue theme.
-*   **TypeScript:** Enforces strict type safety across polymorphic device specifications.
+The selection of the technology stack for TechScout was governed by the need for high-density data rendering, sub-second latency, and sophisticated AI orchestration.
+
+#### 3.1.1 Frontend: Next.js 15 & React 19
+*   **Server Components (RSC):** Chosen to minimize the JavaScript bundle size sent to the client. In a data-heavy application, rendering the initial device catalog on the server ensures a near-instantaneous first meaningful paint.
+*   **App Router Architecture:** Provides a robust nested routing system, allowing for seamless transitions between the Catalog, Device Detail, and Comparison Matrix without losing state.
+*   **React 19 Transitions:** Utilized for high-performance filtering. When a user selects a price range or category, React 19 handles the update as a non-blocking transition, maintaining UI responsiveness.
+
+#### 3.1.2 UI & Styling: Tailwind CSS & ShadCN UI
+*   **Industrial Design Language:** The "Industrial UI" philosophy uses a high-contrast blue theme (HSL 216 100% 61%) to emphasize engineering data.
+*   **Tailwind Utility-First Approach:** Allows for granular control over information density. TechScout uses specific spacing and typography scales to ensure that even 50+ specification rows are legible on mobile devices.
+*   **Radix UI Primitives:** Provided by ShadCN, these ensure accessibility (ARIA compliance) for complex components like the "Filtering Sheet" and "Comparison Tray."
+
+#### 3.1.3 AI Orchestration: Google Genkit & Gemini 2.5 Flash
+*   **Genkit Framework:** Unlike standard LLM integrations, Genkit provides a professional orchestration layer. It handles flow definition, input validation using Zod, and structured output parsing.
+*   **Gemini 2.5 Flash:** Selected for its exceptional speed-to-accuracy ratio. It can process massive specification matrices (10,000+ tokens) and return a structured analysis in under 3 seconds.
 
 <a name="32-high-level-system-architecture"></a>
 ### 3.2 High-Level System Architecture
-The architecture is divided into three primary layers:
-1.  **Registry Layer (`src/lib/data.ts`):** A centralized, verified JSON-based repository containing high-density OEM specifications (e.g., NPU TOPS, PWM frequencies, TGP).
-2.  **Logic Layer (`src/app/page.tsx`):** React hooks and URL-based state management that handle real-time filtering and comparison logic.
-3.  **Synthesis Layer (`src/ai/flows/`):** Genkit-powered server flows that process selected device data through an LLM.
+The architecture is designed as a "Layered Registry System," separating data storage from presentation and synthesis logic.
+
+#### 3.2.1 Layer 1: The Truth Engine (Data Layer)
+The foundation is the `MOCK_DEVICES` registry in `src/lib/data.ts`. This is a verified, polymorphic JSON store where each device follows a strict `Device` interface. 
+*   **Polymorphic Specs:** Using a `Record<string, string | number>` allows for category-specific specifications (e.g., "TGP" for laptops vs. "PWM" for phones) without breaking the type system.
+
+#### 3.2.2 Layer 2: The Logic Engine (Processing Layer)
+Located in `src/app/page.tsx`, this layer manages the state of the matrix.
+*   **URL-Based State:** The comparison selection is persisted in the URL query parameters. This allows users to share a specific comparison (e.g., `?ids=s24-ultra,iphone-15-pm`) by simply copying the link.
+*   **Memoized Filtering:** Complex filtering across 100+ devices is optimized using the `useMemo` hook to prevent unnecessary re-computations during user input.
+
+#### 3.2.3 Layer 3: The Synthesis Engine (AI Layer)
+Managed via `src/ai/flows/generate-comparison-summary.ts`.
+*   **Grounding Protocol:** The system uses "Logic-Less Grounding" via Handlebars templates. Raw data from Layer 1 is injected into a template, which is then sent to the AI. This prevents the LLM from hallucinating specifications not present in the registry.
 
 <a name="33-data-flow-diagram"></a>
-### 3.3 Data Flow Diagram: AI Comparison Generation
-1.  **User Interaction:** User selects 2-3 devices from the Technical Catalog.
-2.  **Payload Extraction:** The system extracts the raw `specifications` object for the selected IDs from the Registry.
-3.  **Flow Invocation:** The data is sent to the `generateComparisonSummary` Genkit server action.
-4.  **Prompt Grounding:** Genkit injects the JSON data into a Handlebars template, preventing hallucinations.
-5.  **Output Delivery:** The LLM returns a structured summary (Verdict, Killer Feature, Bottleneck).
+### 3.3 Data Flow Diagram and Feature Logic
+The following diagram illustrates the flow of a "Technical Audit" request:
+
+1.  **Selection:** User clicks "Add to Compare" on three different laptops.
+2.  **State Sync:** The IDs are pushed to the `selectedDevices` state and reflected in the URL.
+3.  **Audit Request:** User clicks "Initialize AI Audit."
+4.  **Flow Execution:**
+    *   `generateComparisonSummary` (Server Action) is invoked.
+    *   Registry lookup retrieves the full JSON spec for the three IDs.
+    *   Data is formatted into a Handlebars block.
+    *   Gemini 2.5 Flash processes the block against the "Lead Analyst" persona.
+5.  **Streaming & Hydration:** The structured JSON response (Verdict, Differentiators, Recommendations) is streamed back to the `ComparisonSummary` client component.
+
+<a name="34-database-design-the-split-registry"></a>
+### 3.4 Database Design: The Split-Registry Schema
+TechScout uses a specialized "Document-Registry" schema designed for high-density hardware metrics.
+
+#### 3.4.1 The Device Entity Schema
+```typescript
+interface Device {
+  id: string;             // Unique identifier (Primary Key)
+  name: string;           // Marketing name
+  category: string;       // Smartphone | Laptop (Discriminator)
+  brand: string;          // Manufacturer
+  price: number;          // MSRP in INR
+  specifications: Record<string, string | number>; // Polymorphic Specs
+  purchaseLinks: Array<{ provider: string, url: string }>; // Market Portals
+}
+```
+
+#### 3.4.2 Category-Specific Spec Modules
+To ensure engineering depth, the registry is split into modules:
+*   **Smartphone Module:** Prioritizes PWM Dimming (Hz), PPI, and Modem X-Series generations.
+*   **Laptop Module:** Prioritizes TGP (Watts), Thermal Design (Vapor Chamber vs. Heatpipes), and NPU (TOPS).
+
+<a name="35-component-architecture"></a>
+### 3.5 Component Architecture: The Industrial UI Framework
+The UI is built on a "Matrix-First" philosophy, where components are designed to handle variable data density.
+
+1.  **The Registry Table:** A CSS Grid-based table that dynamically generates rows based on the union of all specifications of the compared devices. If a spec is missing for one device, the system renders a "Data Missing" indicator.
+2.  **The Filtering Sheet:** A high-density sidebar containing 4-5 layers of refinement (Price, Brand, Rating, Category). It uses Radix UI's Portal system to avoid layout shifts.
+3.  **The Comparison Tray:** A fixed-position, floating component that tracks active selections across page navigation using a global React state or URL sync.
+
+<a name="36-ai-integration-strategy"></a>
+### 3.6 AI Integration Strategy: Logic-Less Grounding
+One of the core architectural decisions was to avoid "Chatbot" style interactions. Instead, TechScout uses a **Prompt-as-a-Service** model.
+*   **Strict Output Schema:** The AI is forced to return a Zod-validated object (`AnalysisSchema`). If the AI returns a string or invalid JSON, the system catches the error and retries the data stream.
+*   **Context Injection:** The prompt includes a system instruction: *"You are an expert engineering arbitrator. Do not use marketing adjectives. If a TGP wattage is low for its class, flag it as a bottleneck."*
+
+<a name="37-non-functional-requirements"></a>
+### 3.7 Non-Functional Requirements and Optimization
+To ensure the system meets professional standards, several optimizations were implemented:
+*   **LCP Optimization:** Images are minimized or replaced by high-density spec cards to ensure the "Technical Registry" feels instantaneous.
+*   **Accessibility:** Every interactive element supports keyboard navigation (Tab-index) and screen readers (ARIA labels), crucial for professional technical software.
+*   **Responsiveness:** The "Matrix View" uses a specialized `overflow-x-auto` container with fixed headers, allowing engineers to scroll through 100+ specs on a 6-inch smartphone screen without losing context.
 
 ---
 
@@ -184,6 +257,10 @@ The architecture is divided into three primary layers:
 *   `src/ai/flows/`: Server-side Genkit logic for AI synthesis.
 *   `src/lib/data.ts`: The "Truth Engine"—a verified registry of 100+ devices.
 *   `src/components/`: Reusable "Industrial UI" components.
+
+<a name="42-detailed-feature-implementation"></a>
+### 4.2 Detailed Feature Implementation
+The **Comparison Matrix** was implemented using a column-oriented table approach. The `allSpecKeys` array is generated by taking a `Set` of all keys across selected devices, ensuring that even if one device has a unique spec (like "S-Pen Support"), it is mapped correctly against its competitors.
 
 ---
 

@@ -1,1 +1,56 @@
-TechScout represents a pioneering shift in the landscape of consumer electronics research for the Indian market, functioning as a high-performance, information-dense technical registry and "Technical Truth Engine" designed to dismantle the barriers of specification obfuscation often found on mainstream e-commerce platforms. Built on a cutting-edge technical stack utilizing Next.js 15 and the App Router, the application leverages Server Components for lightning-fast initial renders and Client Components for high-interaction areas such as the Comparison Matrix and the Dynamic Filtering Sheets, all while maintaining strict type safety with TypeScript and a professional "Industrial UI" aesthetic through Tailwind CSS and ShadCN UI primitives. The project’s core intelligence is orchestrated by Google Genkit and Gemini 2.5 Flash, which together form a generative AI subsystem capable of synthesizing complex hardware specifications into plain-language technical trade-offs by injecting raw JSON device data into structured Handlebars-templated prompts that treat the AI as a technical arbitrator rather than a marketing tool. To handle the massive density of over 100 devices without performance degradation, the system employs a specialized Split-Registry data architecture that tracks granular engineering-grade metrics typically buried in OEM whitepapers, such as PWM Dimming frequencies (Hz) to prevent eye strain, NPU AI performance measured in TOPS for on-device LLM tasks, exact Graphics TGP (Total Graphics Power) wattages for laptops, and verified Delta-E color accuracy for professional creative workflows. The user experience is further enhanced by persistent URL-based state management that allows for shareable comparison matrices, a cascading selection engine for conditional filtering that dynamically updates brand registries based on the selected device category (Smartphone vs. Laptop), and native Indian market integration that handles currency formatting in INR (₹) using the Lakh and Crore numbering systems while programmatically verifying availability across Amazon.in, Flipkart, and official brand portals. Every interaction within the platform is optimized for sub-1s LCP through memoization with React’s useMemo hook and specialized hydration guards that prevent SSR/Client mismatches, ensuring that the heavy Inter-based typography and blue-accented professional theme remain consistently legible and responsive across all device sizes from mobile handsets to 4K monitors, effectively bridging the gap between marketing-driven aesthetics and raw engineering data to empower users with the technical insights required for high-stakes hardware procurement in the modern era.
+# TechScout: Technical Truth Engine
+
+TechScout is a high-performance, information-dense technical registry and analytical engine designed for the Indian consumer electronics market. Built with Next.js 15 and Google Genkit, it dismantles specification obfuscation by providing raw engineering data and AI-driven technical audits.
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally in VS Code.
+
+### 1. Prerequisites
+- **Node.js**: Version 18.x or higher.
+- **NPM**: Included with Node.js.
+- **VS Code**: Recommended editor.
+
+### 2. Installation
+Open your terminal in the project root and install the required packages:
+```bash
+npm install
+```
+
+### 3. Environment Configuration
+Create a `.env` file in the root directory and add your Google AI (Gemini) API key. This is required for the AI Technical Audit features.
+```env
+GOOGLE_GENAI_API_KEY=your_actual_api_key_here
+```
+*You can obtain a key from the [Google AI Studio](https://aistudio.google.com/).*
+
+### 4. Running the Application
+Start the development server:
+```bash
+npm run dev
+```
+The application will be accessible at `http://localhost:9002`.
+
+### 5. Running Genkit UI (Optional)
+To debug AI flows and view traces:
+```bash
+npm run genkit:dev
+```
+
+## 🛠 Technical Stack
+- **Framework**: Next.js 15 (App Router)
+- **AI Orchestration**: Google Genkit
+- **LLM**: Gemini 2.5 Flash
+- **Styling**: Tailwind CSS & ShadCN UI
+- **Language**: TypeScript
+- **Deployment**: Firebase App Hosting
+
+## 📖 Project Documentation
+For a deep dive into the system architecture, market analysis, and testing protocols, refer to the exhaustive [documentation.md](./documentation.md) file. This document serves as a full technical thesis for the project.
+
+## 🏗 Key Features
+- **Polymorphic Registry**: Handles diverse hardware categories (Smartphones/Laptops) in a unified schema.
+- **AI Technical Audit**: Grounded synthesis of engineering metrics using Gemini.
+- **Comparison Matrix**: Persistent, URL-based side-by-side technical alignment.
+- **Industrial UI**: High-density typography and data-first layout for professional use.
+- **Indian Market Focus**: Regional pricing (INR) and verified retail portal integration.

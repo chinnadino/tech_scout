@@ -8,9 +8,12 @@
    - [1.3 Scope and Limitations](#13-scope-and-limitations)
 3. [2. Literature Survey](#2-literature-survey)
    - [2.1 Analysis of Existing Systems](#21-analysis-of-existing-systems)
-   - [2.2 The Information Asymmetry Crisis](#22-the-information-asymmetry-crisis)
-   - [2.3 Comparative Study of Global Databases](#23-comparative-study-of-global-databases)
-   - [2.4 The TechScout Innovation: Technical Truth Engine](#24-the-techscout-innovation)
+   - [2.2 Archetype A: Mainstream Retail Aggregators](#22-archetype-a)
+   - [2.3 Archetype B: Professional Technical Databases](#23-archetype-b)
+   - [2.4 Archetype C: OEM Official Portals](#24-archetype-c)
+   - [2.5 The Information Asymmetry Crisis: Technical Case Studies](#25-the-information-asymmetry-crisis)
+   - [2.6 Comparative Study of Global Databases vs. Regional Needs](#26-comparative-study)
+   - [2.7 The TechScout Innovation: Technical Truth Engine](#27-the-techscout-innovation)
 4. [3. System Analysis and Design](#3-system-analysis-and-design)
    - [3.1 Technology Stack Selection](#31-technology-stack-selection)
    - [3.2 High-Level System Architecture](#32-high-level-system-architecture)
@@ -53,11 +56,10 @@ For instance, consumers are rarely informed about the **Total Graphics Power (TG
 *   **Technical Synthesis:** To utilize Generative AI (Gemini 2.5 Flash) to translate complex JSON specification sets into human-readable technical trade-offs without losing technical depth.
 *   **Regional Localization:** To implement Indian market-specific features, including INR currency formatting and local retail portal verification (Amazon.in, Flipkart, Reliance Digital).
 *   **High Performance:** To achieve sub-1s Largest Contentful Paint (LCP) and smooth 60fps interactions despite extreme data density using Next.js 15.
-*   **Industrial UI Design:** To create a professional "Industrial" aesthetic that prioritizes information layout and data density over decorative whitespace.
 
 <a name="13-scope-and-limitations"></a>
 ### 1.3 Scope and Limitations
-TechScout focuses specifically on high-stakes categories: **Smartphones** and **Laptops**. By narrowing the scope, the system provides exhaustive depth (e.g., thermal architecture, NPU throughput) rather than shallow coverage of many categories. The system is optimized for the Indian market, meaning retail availability and pricing are grounded in regional data sources. 
+TechScout focuses specifically on high-stakes categories: **Smartphones** and **Laptops**. By narrowing the scope, the system provides exhaustive depth (e.g., thermal architecture, NPU throughput) rather than shallow coverage of many categories.
 
 ---
 
@@ -66,43 +68,59 @@ TechScout focuses specifically on high-stakes categories: **Smartphones** and **
 
 <a name="21-analysis-of-existing-systems"></a>
 ### 2.1 Analysis of Existing Systems
-The research for TechScout began with an exhaustive audit of contemporary consumer electronics platforms accessible to the Indian market. Existing systems were categorized into three distinct archetypes:
+The research for TechScout began with an exhaustive audit of contemporary consumer electronics platforms accessible to the Indian market. Existing systems were categorized into three distinct archetypes, each with unique strengths and critical technical deficiencies.
 
-#### 2.1.1 Mainstream Retail Aggregators (Amazon.in / Flipkart / Reliance Digital)
-These platforms are the primary touchpoints for 90% of consumers. However, their primary objective is conversion, not technical education.
-*   **Strengths:** High accessibility, real-time pricing, and robust logistics integration.
-*   **Deficiencies:** Data schemas are often inconsistent. A "12GB RAM" entry on Amazon may not specify if it is LPDDR4X or LPDDR5X, a distinction that represents a 50% delta in memory bandwidth. Furthermore, these platforms utilize "Marketing Adjectives" (e.g., "Blazing Fast," "Crystal Clear") which provide zero quantitative engineering value.
-*   **The "Obfuscation Wall":** Critical specs like TGP (Total Graphics Power) for gaming laptops are almost never listed, despite being the single most important factor for GPU performance.
+<a name="22-archetype-a"></a>
+### 2.2 Archetype A: Mainstream Retail Aggregators (Amazon.in / Flipkart / Reliance Digital)
+These platforms serve as the primary acquisition point for 90% of Indian consumers. However, their data schemas are optimized for sales conversion rather than technical accuracy.
+*   **Strengths:** High accessibility, real-time localized pricing, and integrated logistics.
+*   **Technical Deficiencies:**
+    *   **Data Ambiguity:** A listing for "16GB RAM" often fails to specify memory frequency (MHz) or generation (LPDDR4X vs. LPDDR5X), resulting in a potential 50% performance delta that is hidden from the user.
+    *   **Marketing Adjectives:** Use of subjective terms like "Lightning Fast" or "Pro-grade Display" provides zero quantitative engineering value.
+    *   **The "Obfuscation Wall":** Critical performance limiters like **Thermal Design Power (TDP)** and **TGP** are almost never listed, despite being the single most important factor for GPU performance in laptops.
 
-#### 2.1.2 Professional Technical Databases (GSMArena / NotebookCheck)
-These global platforms provide elite-level data but suffer from a lack of regional contextualization.
-*   **Strengths:** Extremely high data accuracy, verified benchmarks, and specialized testing (e.g., thermal throttling graphs).
-*   **Deficiencies:** These sites are built for global audiences. A user in India looking for a specific SKU (Stock Keeping Unit) may find that the internal specifications or regional pricing do not align with global models. The UI is often cluttered with legacy advertisements, making side-by-side comparison on mobile devices a friction-heavy experience.
-*   **The "Synthesis Gap":** While they provide the data, they do not provide the *synthesis*. A user must still be a technical expert to understand what a "480Hz PWM" means for their specific use case.
+<a name="23-archetype-b"></a>
+### 2.3 Archetype B: Professional Technical Databases (GSMArena / NotebookCheck)
+These elite platforms provide high-precision engineering data but lack regional contextualization for the Indian market.
+*   **Strengths:** High data integrity, verified independent benchmarks, and specialized ocular/thermal testing.
+*   **Technical Deficiencies:**
+    *   **Regional Misalignment:** Global SKUs (Stock Keeping Units) often differ from Indian retail models in terms of chipset variants or display technology, leading to consumer misinformation.
+    *   **Complexity Barrier:** Raw benchmark data (e.g., "Cinebench R23 Multi-core: 15400") is often unintelligible to non-expert users without automated synthesis.
+    *   **UI Friction:** These sites often utilize legacy layouts cluttered with intrusive advertising, making side-by-side comparison on mobile devices a high-friction experience.
 
-#### 2.1.3 OEM Official Portals (Samsung / Apple / ASUS)
-These are the sources of "Technical Truth," yet they are siloed.
-*   **Strengths:** Definitive engineering whitepapers and product manuals.
-*   **Deficiencies:** Comparisons are impossible. An Apple whitepaper for the M3 Max is written in a completely different technical language than an ASUS ROG Zephyrus datasheet. There is no interoperable schema to compare a "Liquid Retina XDR" display against a "Nebula HDR" panel without manual translation.
+<a name="24-archetype-c"></a>
+### 2.4 Archetype C: OEM Official Portals (Samsung / Apple / ASUS / Lenovo)
+The source of "Technical Truth," yet fundamentally siloed.
+*   **Strengths:** Definitive engineering whitepapers and definitive build-material disclosures.
+*   **Technical Deficiencies:**
+    *   **Comparison Paradox:** It is impossible to compare an Apple whitepaper for the M3 Max against an ASUS ROG Zephyrus datasheet within a single interface.
+    *   **Proprietary Terminology:** Brands use proprietary names for standard technologies (e.g., "Liquid Retina XDR" vs. "Nebula HDR"), preventing direct spec-to-spec technical mapping.
 
-<a name="22-the-information-asymmetry-crisis"></a>
-### 2.2 The Information Asymmetry Crisis
-Our literature review identified a growing "Information Gap" in the Indian hardware market. As devices become more complex—integrated with AI NPUs and variable TDP (Thermal Design Power) envelopes—the standard specifications (CPU/RAM/Storage) are no longer sufficient to determine value. 
+<a name="25-the-information-asymmetry-crisis"></a>
+### 2.5 The Information Asymmetry Crisis: Technical Case Studies
+Our literature review identified three critical areas of "Specification Obfuscation" currently affecting Indian consumers:
 
-The industry term for this is **"Specification Obfuscation."** Brands often use high-level numbers to hide lower-tier components. For example, a laptop may boast an "RTX 4060," but if the TGP is capped at 45W instead of the standard 115W, that GPU will perform 30-40% slower than its peers. This research proved that a "Registry-based analytical engine" was necessary to protect consumers from these engineering-level trade-offs.
+#### 2.5.1 The TGP (Total Graphics Power) Obfuscation
+In the laptop market, two devices may both feature an "RTX 4060 GPU." However, one may be capped at 45W while the other runs at 115W. The 115W variant will perform 35-40% better in gaming and rendering tasks. Mainstream platforms hide this wattage, leading users to overpay for throttled hardware.
 
-<a name="23-comparative-study of Global Databases"></a>
-### 2.3 Comparative Study of Global Databases
+#### 2.5.2 The Ocular Health Gap (PWM Dimming)
+Pulse Width Modulation (PWM) is used to control display brightness. Low-frequency PWM (under 240Hz) can cause significant eye strain and headaches. Professional databases record this (e.g., "480Hz PWM"), but Indian retail portals omit it entirely, prioritizing peak brightness (Nits) which is a "vanity metric" by comparison.
+
+#### 2.5.3 The AI NPU Ambiguity
+With the rise of "AI PCs," brands are marketing **NPU TOPS** (Tera Operations Per Second). However, without a grounded registry like TechScout, consumers cannot distinguish between an entry-level NPU (10 TOPS) and a high-end one (45 TOPS) capable of running local LLMs like Gemini Nano.
+
+<a name="26-comparative-study"></a>
+### 2.6 Comparative Study of Global Databases vs. Regional Needs
 A comparative study of database architectures was conducted to determine the best structure for TechScout.
-*   **Relational vs. Document-Oriented:** Traditional SQL databases were found to be too rigid for the polymorphic nature of electronics (a laptop has a "Trackpad" while a phone has a "Selfie Camera").
-*   **The Genkit Opportunity:** Literature on Generative AI (Google Genkit, 2024) suggested that LLMs could be used as "Data Interpreters" if grounded in a strict JSON registry. This led to our decision to use **Logic-Less Grounding** via Handlebars templates to ensure AI accuracy.
+*   **Relational vs. Document-Oriented:** SQL databases were found too rigid for the polymorphic nature of electronics (a phone has a "Selfie Camera" while a laptop has a "Trackpad"). 
+*   **The Genkit Opportunity:** Literature on Generative AI (Google Genkit, 2024) suggested that LLMs could function as "Data Interpreters" if grounded in a strict JSON registry using **Logic-Less Grounding** (Handlebars), preventing the "hallucination" issues of standard chatbots.
 
-<a name="24-the-techscout-innovation"></a>
-### 2.4 The TechScout Innovation: Technical Truth Engine
+<a name="27-the-techscout-innovation"></a>
+### 2.7 The TechScout Innovation: Technical Truth Engine
 TechScout bridges the gap between raw data and consumer understanding through three primary innovations:
-1.  **The Split-Registry Architecture:** Instead of a generic database, TechScout uses specialized engineering modules for different categories, ensuring metrics like "PWM Frequency" for phones and "Vapor Chamber Volume" for laptops are tracked separately but compared in a unified matrix.
+1.  **The Split-Registry Architecture:** Specialized modules for different categories ensure metrics like "PWM Frequency" for phones and "Vapor Chamber Volume" for laptops are tracked separately but compared in a unified matrix.
 2.  **AI Technical Arbitration:** Unlike a sales chatbot, TechScout’s AI is a "Technical Arbitrator." It identifies bottlenecks (e.g., "The high-end GPU is throttled by a 140W power limit") based on raw OEM whitepapers.
-3.  **Regional Registry Integration:** By mapping global engineering specs to Indian market retail portals (Flipkart/Amazon.in), TechScout ensures the technical research is immediately actionable.
+3.  **Regional Registry Integration:** By mapping global engineering specs to Indian market retail portals (Flipkart/Amazon.in), TechScout ensures technical research is immediately actionable for Indian buyers.
 
 ---
 

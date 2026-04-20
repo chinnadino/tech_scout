@@ -4,11 +4,12 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { MOCK_DEVICES, type Device } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { ComparisonSummary } from '@/components/ComparisonSummary';
-import { ChevronLeft, X, ArrowRightLeft, Star, ExternalLink, Database, Search } from 'lucide-react';
+import { ChevronLeft, X, ArrowRightLeft, Star, ExternalLink, Database, Search, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { Suspense } from 'react';
 
-export default function ComparisonPage() {
+function ComparisonMatrix() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const ids = searchParams.get('ids')?.split(',') || [];
@@ -169,5 +170,20 @@ export default function ComparisonPage() {
         )}
       </main>
     </div>
+  );
+}
+
+export default function ComparisonPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="w-12 h-12 text-primary animate-spin" />
+          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Initializing Matrix</p>
+        </div>
+      </div>
+    }>
+      <ComparisonMatrix />
+    </Suspense>
   );
 }

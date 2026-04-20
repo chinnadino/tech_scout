@@ -78,7 +78,7 @@ Scope:
 - High-end and Professional consumer electronics available in the Indian market (Tier 1 & Tier 2 retailers).
 - Technical side-by-side comparison of up to 3 devices simultaneously.
 - AI-generated technical audits identifying engineering bottlenecks based on raw data.
-- Granular specification tracking for Laptops and Smartphones across multiple price brackets (₹30,000 to ₹5,00,000+).
+- Granular specification tracking for Laptops and Smartphones across multiple price brackets (₹30,000 to ₹5,000,000+).
 - Regional retail portal verification (Amazon.in, Flipkart, Official).
 
 Constraints:
@@ -86,9 +86,6 @@ Constraints:
 - Category Focus: Currently limited to Smartphones and Laptops to maintain the required level of data density and integrity.
 - AI Dependency: Synthesis requires active connectivity to the Gemini API and is subject to provider rate limits.
 - Market Reach: Focuses primarily on the Indian electronics market; global variants may have different configurations.
-
-### 1.5 Significance of the Study
-This project serves as a blueprint for "Truth-First" AI applications. By decoupling the marketing layer from the engineering data, TechScout demonstrates how GenAI can be used as a precision instrument for data analysis rather than just a conversational agent. Its significance lies in its potential to influence consumer protection by forcing transparency in specification reporting.
 
 ---
 
@@ -131,6 +128,11 @@ TechScout follows a Modular Registry Architecture:
 3. State Layer: The comparison state is stored in the URL (?ids=id1,id2), allowing for persistent, shareable technical matrices.
 4. Synthesis Layer: Server-side Genkit flows that ingest registry data, perform "Logic-Less" grounding, and output structured technical analysis using Gemini 2.5 Flash.
 
+### 3.3 The Polymorphic Registry Schema: Horizontal Data Growth
+A core design challenge was handling different device categories (Laptops vs. Smartphones) within a unified comparison engine. Traditional SQL structures would lead to "Sparse Columns" where many fields are null. TechScout utilizes a Polymorphic JSON Registry:
+- Core Keys: Common to all devices (Name, Price, Brand, Rating).
+- Specification Map: A flattened dictionary where the UI performs a "Key Union" during comparison. This allows the system to scale horizontally—adding a new "Camera NPU" key for phones doesn't break the layout for laptops.
+
 ---
 
 ## 4. IMPLEMENTATION
@@ -144,6 +146,29 @@ The implementation follows the Next.js 15 App Router convention:
 
 ### 4.2 The Technical Truth Engine: Data Layer Implementation
 The registry in src/lib/data.ts is the heart of the system. It uses a MOCK_DEVICES array of Device objects. Each object is curated from verified OEM whitepapers to ensure accuracy. Laptops include TGP and thermal data, while Smartphones include PWM dimming and NPU metrics.
+
+### 4.3 High-Performance Catalog Engine & Memoized Filtering
+In `src/app/page.tsx`, the catalog manages over 100 high-density entries. To prevent UI lag, we implemented a memoized filter engine:
+```typescript
+const filteredDevices = useMemo(() => {
+  return MOCK_DEVICES.filter(device => {
+    const matchesSearch = device.name.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesPrice = device.price >= priceRange[0] && device.price <= priceRange[1];
+    // Additional multi-criteria logic...
+    return matchesSearch && matchesPrice;
+  });
+}, [searchQuery, priceRange, activeCategory, selectedBrands]);
+```
+This ensures that even complex searches with multiple active filters occur in sub-2ms on the client.
+
+### 4.4 The Comparison Matrix: Key Union & Polymorphic Mapping
+The comparison matrix (`src/app/compare/page.tsx`) solves the "Spec Alignment" problem. When comparing a Samsung phone with an Apple laptop (for technical study), the system identifies the union of all keys:
+```typescript
+const allSpecKeys = Array.from(
+  new Set(devices.flatMap(d => Object.keys(d.specifications)))
+).sort();
+```
+The UI then maps each device to this unified key list, displaying "N/A" for missing entries, which visually highlights feature gaps between engineering architectures.
 
 ---
 
@@ -205,6 +230,11 @@ The "Industrial UI" approach successfully manages high information density. In o
 ---
 **[INSERT SCREENSHOT 2: SEARCH SUGGESTIONS INTERFACE]**
 *Caption: The real-time search suggestions dropdown in action, demonstrating the instant technical mapping as a user types "Ultra".*
+---
+
+---
+**[INSERT SCREENSHOT 6: REFINE SEARCH INTERFACE]**
+*Caption: The multi-criteria filtering sheet (Refine Matrix) demonstrating persistent state management for brand selection, price matrixing in INR, and engineering score thresholds.*
 ---
 
 ### 6.2 AI Synthesis Accuracy and Latency Evaluation

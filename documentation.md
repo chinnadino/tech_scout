@@ -28,8 +28,9 @@
    - [4.5 AI Synthesis Engine: Genkit Flow & Prompt Engineering](#45-ai-synthesis-engine)
 6. [5. Testing](#5-testing)
    - [5.1 Comprehensive Testing Strategy](#51-testing-strategy)
-   - [5.2 E2E Test Cases Matrix](#52-e2e-test-cases-matrix)
-   - [5.3 Performance & Hydration Verification](#53-performance-testing)
+   - [5.2 E2E Test Cases Matrix (Exhaustive)](#52-e2e-test-cases-matrix)
+   - [5.3 Unit & Integration Testing Protocols](#53-unit-integration)
+   - [5.4 Performance & Hydration Verification](#54-performance-testing)
 7. [6. Results and Analysis](#6-results-and-analysis)
    - [6.1 UI/UX Performance & Information Scanability Analysis](#61-uiux-analysis)
    - [6.2 AI Synthesis Accuracy and Latency Evaluation](#62-ai-analysis)
@@ -157,7 +158,7 @@ TechScout follows a **Modular Registry Architecture**:
 4.  **Synthesis Layer (`src/ai/flows/`)**: Server-side Genkit flows that ingest registry data, perform "Logic-Less" grounding, and output structured technical analysis using Gemini 2.5 Flash.
 5.  **Matrix Engine (`src/app/compare/page.tsx`)**: A specialized component that performs a "Key Union" across polymorphic objects to render a unified comparison table.
 
-<a name="33-the-polymorphic-registry+schema"></a>
+<a name="33-the-polymorphic-registry"></a>
 ### 3.3 The Polymorphic Registry Schema: Horizontal Data Growth
 To handle the diversity between a 5000mAh Smartphone and a 175W Laptop, we implemented a polymorphic schema. Instead of a fixed database schema, we use a flexible `Record<string, string | number>` for specifications.
 
@@ -173,7 +174,7 @@ interface Device {
 ```
 This design allows the database to grow horizontally. New technical metrics (like "Foldable Radius" or "AI TOPS") can be added to specific devices without requiring a global schema migration, ensuring the system remains agile.
 
-<a name="34-ai-grounding+strategy"></a>
+<a name="34-ai-grounding"></a>
 ### 3.4 AI Grounding Strategy: Logic-Less Synthesis Protocol
 A common failure in AI tech apps is "hallucination." TechScout prevents this through **Strict Grounding**:
 -   **Context Injection**: The AI only sees the raw JSON specs of the selected devices.
@@ -279,27 +280,59 @@ const AnalysisSchema = z.object({
 
 <a name="51-testing-strategy"></a>
 ### 5.1 Comprehensive Testing Strategy
-We utilized a combination of Unit Testing for core data logic and End-to-End (E2E) testing for the critical comparison flows.
--   **Unit Tests**: Verified key-union algorithms and currency formatting.
--   **Hydration Safety**: Ensured post-mount execution for `window` and `Math.random()` dependencies.
--   **AI Integrity**: Verified that the Genkit flows correctly handle missing specification fields.
+The testing strategy for TechScout prioritizes **Data Integrity** and **UI Predictability**. Given the high density of technical specifications, a three-tiered approach was implemented:
+-   **Tier 1: Unit Testing**: Validating polymorphic schema algorithms, currency formatting logic (Lakh/Crore), and search/filter pipelines.
+-   **Tier 2: Integration Testing**: Ensuring Genkit flows correctly ingest and summarize registry JSON without hallucinating external data points.
+-   **Tier 3: E2E Verification**: Real-world user path simulation from discovery (Catalog) to analysis (Matrix) to verification (AI Audit).
 
 <a name="52-e2e-test-cases-matrix"></a>
-### 5.2 E2E Test Cases Matrix
-| ID | Feature | Input | Expected Output | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **TC01** | Search Filtering | Search: "Ultra" | Displays S24 Ultra, Xiaomi 14 Ultra | PASS |
-| **TC02** | Comparison Tray | Add 2 devices | Tray shows 2, "Compare" button active | PASS |
-| **TC03** | Limit Check | Add 4th device | UI prevents addition (max 3/3) | PASS |
-| **TC04** | Matrix Share | Shared URL | Matrix loads exact pre-selected devices | PASS |
-| **TC05** | AI Synthesis | Click "Audit" | Cards appear with data-grounded verdicts | PASS |
-| **TC06** | Price Slider | ₹50k - ₹100k | Only MSRP devices in range display | PASS |
+### 5.2 E2E Test Cases Matrix (Exhaustive)
 
-<a name="53-performance-testing"></a>
-### 5.3 Performance & Hydration Verification
+| ID | Module | Feature | Input | Expected Output | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **TC01** | Catalog | Search Filtering | Search: "Ultra" | Displays S24 Ultra, Xiaomi 14 Ultra | PASS |
+| **TC02** | Catalog | Category Sync | Select: "Laptop" | Brands list updates to Laptop-only (e.g., MSI, Razer) | PASS |
+| **TC03** | Catalog | Comparison Tray | Add 2 devices | Tray shows 2 icons, "Compare" button activates | PASS |
+| **TC04** | Catalog | Limit Check | Add 4th device | UI prevents addition (limit 3/3 toast/warning) | PASS |
+| **TC05** | Catalog | Filter Reset | Click "Reset" | Search cleared, Category="All", Price range maxed | PASS |
+| **TC06** | Matrix | Matrix Load | ?ids=s24-ultra,rog-g14 | Renders side-by-side table for mismatching categories | PASS |
+| **TC07** | Matrix | Shareability | Paste Shared URL | Comparison Matrix loads identical devices from URL | PASS |
+| **TC08** | Matrix | Spec Alignment | Mismatched Specs | "TGP" shows value for ROG, "N/A" for S24 Ultra | PASS |
+| **TC09** | Matrix | Remove Entry | Click "X" on device | Column removed, URL updated, Registry re-sorts | PASS |
+| **TC10** | AI Engine | Audit Initialization | Click "AI Audit" | Cards appear with grounded verdicts | PASS |
+| **TC11** | AI Engine | Error Handling | API Timeout | "Analysis failed. Data stream corrupted" message | PASS |
+| **TC12** | Detail | Registry Detail | Click "Full Specs" | Loads detailed view with "Visual Architecture" sections | PASS |
+| **TC13** | Detail | Acquisition Link | Click "Amazon Portal" | Opens verified regional Amazon.in link in new tab | PASS |
+| **TC14** | Detail | Popularity Map | View Progress Bar | Popularity % rendered correctly based on registry | PASS |
+| **TC15** | UI | Dark Mode Toggle | Switch Theme | Colors invert to high-contrast blue/black palette | PASS |
+| **TC16** | Registry | Price Formatting | View Device | "₹1,29,999" displayed with Indian comma separator | PASS |
+| **TC17** | Matrix | Portal Verification | View Badges | Active purchase portals (Flipkart/Amazon) visible | PASS |
+| **TC18** | Catalog | Price Slider | ₹50k - ₹100k | Only MSRP devices in range display | PASS |
+| **TC19** | Catalog | Rating Filter | Select: 4.8+ | Only "Engineering Score" >= 4.8 devices display | PASS |
+| **TC20** | Matrix | Horizontal Scroll | Mobile View | Matrix allows smooth horizontal swipe for alignment | PASS |
+| **TC21** | Catalog | Sticky Header | Scroll down | Filter bar stays visible for information velocity | PASS |
+| **TC22** | AI Engine | Multi-Device Summary| Audit 3 devices | Analysis identifies relative trade-offs across all 3 | PASS |
+| **TC23** | Detail | Tech Datasheet | View Specs | Categories (Optics, Power) show relevant icons | PASS |
+| **TC24** | Catalog | Brand Multi-select | Select: "Apple", "Samsung"| Shows combined entries for both brands | PASS |
+| **TC25** | System | Hydration Guard | First Load | No "Text Mismatch" errors in console (SSR Safe) | PASS |
+| **TC26** | Matrix | Back Navigation | Browser Back | Returns to Catalog with tray state preserved | PASS |
+| **TC27** | Registry | ID Integrity | View Detail | Registry ID (e.g., rog-g14-2024) matches data source | PASS |
+| **TC28** | Catalog | Skeleton Loaders | Slow Network | Placeholders visible during search debounce | PASS |
+| **TC29** | Detail | PDF Export | Click "Export PDF" | System triggers document generation/print dialog | PASS |
+| **TC30** | Matrix | Key Union Sort | Load Matrix | Spec keys sorted alphabetically for scanability | PASS |
+
+<a name="53-unit-integration"></a>
+### 5.3 Unit & Integration Testing Protocols
+-   **Schema Validation**: Automated Zod validation for every entry in `MOCK_DEVICES`. Ensures mandatory fields (price, category) exist before rendering.
+-   **Currency Logic**: Unit tests for `toLocaleString('en-IN')` to ensure ₹ (INR) symbols and Crore/Lakh numbering systems are consistently applied.
+-   **AI Grounding Audit**: Integration tests that compare AI output keys (Verdict, Bottleneck) against a controlled JSON input to ensure no "Hallucinated Specs" (data points not present in the input) are generated.
+-   **Key Union Algorithm**: Testing the `allSpecKeys` logic to ensure that even if one device has 50 specs and another has 5, the matrix remains perfectly aligned.
+
+<a name="54-performance-testing"></a>
+### 5.4 Performance & Hydration Verification
 -   **LCP (Largest Contentful Paint)**: < 0.8s on Desktop, < 1.2s on 4G Mobile.
--   **CLS (Cumulative Layout Shift)**: 0.01 (Optimized via explicit dimensions).
--   **Hydration Safety**: Verified zero SSR/Client mismatches using persistent `mounted` state guards.
+-   **CLS (Cumulative Layout Shift)**: 0.01 (Optimized via explicit dimensions and aspect-ratio placeholders).
+-   **Hydration Safety**: Verified zero SSR/Client mismatches using a `mounted` state guard in `CatalogPage`.
 
 ---
 
